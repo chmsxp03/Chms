@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>البوابة التعليمية للسنة الأولى ابتدائي — إعداد: شمس الدين سليمان | بلدية سبقاق</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --secondary: #0f766e;
+      --accent: #e11d48;
+      --amber: #d97706;
+      --purple: #7c3aed;
+      --ten: #059669;
+      --ten-bg: #ecfdf5;
+      --unit: #2563eb;
+      --unit-bg: #eff6ff;
+      --twenty: #d97706;
+      --twenty-bg: #fffbeb;
+      --minus: #e11d48;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 20px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --font-scale: 1;
+      --letter-color: #1d4ed8;
+      --letter-bg: #eff6ff;
+    }
+
+    body.weak-mode { --font-scale: 1.13; --bg: #fffdf7; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, 'Noto Naskh Arabic', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.6;
+    }
+
+    .math-expr { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: 'Segoe UI', Arial, sans-serif; font-weight: 900; }
+
+    /* ==================== APP HEADER ==================== */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #0f766e 100%);
+      color: #fff; padding: 12px 16px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    }
+    @media (min-width: 900px) { header { position: sticky; top: 0; z-index: 60; } }
+
+    .header-inner { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .brand h1 { margin: 0; font-size: 1.12rem; font-weight: 800; }
+    .brand p { margin: 2px 0 0; font-size: 0.8rem; opacity: 0.92; }
+    .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill-badge { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.25); padding: 5px 12px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; }
+    .toggle-btn { background: #fff; color: #1e3a8a; border: none; padding: 7px 12px; border-radius: 999px; font-family: inherit; font-weight: 800; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    .toggle-btn.active { background: #fef08a; color: #78350f; }
+    .home-btn { background: #fef3c7; color: #92400e; display: none; }
+
+    .container { max-width: 1220px; margin: 14px auto 40px; padding: 0 12px; }
+
+    /* ==================== PORTAL VIEW ==================== */
+    .portal-hero { background: linear-gradient(135deg, #fff 0%, #eff6ff 55%, #ecfdf5 100%); border: 2px solid #bfdbfe; border-radius: 24px; padding: 24px 18px; box-shadow: var(--shadow); text-align: center; margin-bottom: 20px; }
+    .portal-hero h2 { margin: 0 0 6px; font-size: 1.65rem; color: #1e3a8a; font-weight: 900; }
+    .portal-hero p.sub { margin: 0 auto 14px; max-width: 720px; color: #334155; font-weight: 700; font-size: 0.95rem; }
+    .author-card { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; background: #fff; border: 2px solid #1e40af; border-radius: 16px; padding: 9px 18px; box-shadow: 0 4px 12px rgba(30,64,175,0.1); font-weight: 800; }
+    .author-badge { background: #dbeafe; color: #1e40af; padding: 3px 11px; border-radius: 999px; font-size: 0.84rem; }
+
+    .subjects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .subject-card { background: #fff; border-radius: 22px; padding: 20px; border: 2.5px solid var(--border); box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.18s ease; }
+    .subject-card.ready:hover { transform: translateY(-4px); }
+    .subject-card.upcoming { opacity: 0.84; background: #f8fafc; border-style: dashed; }
+    .subj-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .subj-icon { width: 62px; height: 62px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; flex-shrink: 0; }
+    .subj-status { font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+    .subj-title { margin: 0 0 6px; font-size: 1.28rem; font-weight: 900; }
+    .subj-desc { margin: 0 0 14px; font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+    .subj-enter-btn { width: 100%; border: none; border-radius: 14px; padding: 12px 16px; font-family: inherit; font-size: 1rem; font-weight: 900; cursor: pointer; color: #fff; }
+    .portal-footer-note { background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 16px; padding: 12px 16px; font-size: 0.88rem; color: #78350f; font-weight: 700; text-align: center; }
+
+    /* ==================== SHARED APP ELEMENTS ==================== */
+    .module-root { display: none; }
+    .module-root.active-module { display: block; }
+
+    .app-top-nav {
+      display: flex; flex-wrap: wrap; gap: 8px; background: #fff; padding: 10px;
+      border-radius: 18px; border: 1.5px solid var(--border); box-shadow: var(--shadow); margin-bottom: 16px;
+    }
+    .app-nav-pill {
+      flex: 1; min-width: 135px; background: #f8fafc; border: 2px solid transparent; border-radius: 13px;
+      padding: 10px 8px; font-family: inherit; font-size: 0.9rem; font-weight: 800; color: var(--text);
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.16s;
+    }
+    .app-nav-pill.active { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(29,78,216,0.25); }
+
+    .section-panel { display: none; animation: fadeIn 0.2s ease; }
+    .section-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card { background: var(--card); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 16px; }
+    .card-title { margin: 0 0 12px; font-size: 1.02rem; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; flex-wrap: wrap; }
+
+    .speak-btn { background: var(--primary); color: #fff; border: none; border-radius: 999px; padding: 8px 16px; font-family: inherit; font-weight: 800; font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .speak-btn.secondary { background: var(--secondary); }
+    .speak-btn.amber { background: var(--amber); }
+    .speak-btn.accent, .speak-btn.red { background: var(--accent); }
+
+    .tool-btn { background: #f1f5f9; border: 2px solid var(--border); border-radius: 10px; padding: 7px 12px; font-family: inherit; font-weight: 800; font-size: 0.84rem; cursor: pointer; color: var(--text); }
+    .tool-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* ==================== ARABIC APP-STYLE HOME GRID (مربعات الحروف) ==================== */
+    .unit-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; justify-content: center; }
+    .filter-chip { background: #fff; border: 2px solid var(--border); padding: 7px 14px; border-radius: 999px; font-family: inherit; font-weight: 800; font-size: 0.86rem; cursor: pointer; color: var(--text); }
+    .filter-chip.active { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+
+    .letters-home-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 520px) {
+      .letters-home-grid { grid-template-columns: repeat(2, 1fr); gap: 11px; }
+    }
+
+    .letter-tile-card {
+      background: #fff;
+      border-radius: 22px;
+      border: 2.5px solid var(--border);
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .letter-tile-card:hover, .letter-tile-card:active {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+    }
+    .tile-top-strip {
+      position: absolute; top: 0; left: 0; right: 0; height: 7px;
+    }
+    .tile-unit-pill {
+      display: inline-block; font-size: 0.7rem; font-weight: 800;
+      padding: 2px 9px; border-radius: 999px; margin-top: 4px;
+    }
+    .tile-big-char {
+      font-size: 4.1rem; font-weight: 900; line-height: 1.15; margin: 4px 0;
+    }
+    .tile-name { font-size: 0.96rem; font-weight: 900; color: #0f172a; }
+    .tile-keyword { font-size: 0.84rem; font-weight: 700; color: var(--muted); margin-top: 2px; }
+
+    /* ==================== DEDICATED SINGLE-LETTER APP VIEW ==================== */
+    .letter-app-shell {
+      background: #fff;
+      border-radius: 24px;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .letter-app-topbar {
+      background: var(--letter-bg);
+      border-bottom: 2.5px solid var(--letter-color);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .back-grid-btn {
+      background: #fff; border: 2px solid var(--letter-color); color: var(--letter-color);
+      border-radius: 12px; padding: 7px 14px; font-family: inherit; font-weight: 900; font-size: 0.9rem;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .letter-app-title {
+      display: flex; align-items: center; gap: 10px; font-size: 1.2rem; font-weight: 900; color: var(--letter-color);
+    }
+
+    /* Mobile-App Segmented Tabs inside Letter View */
+    .letter-inner-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #f8fafc;
+      border-bottom: 2px solid var(--border);
+      padding: 6px;
+      gap: 6px;
+    }
+    @media (max-width: 640px) {
+      .letter-inner-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+    .l-tab-btn {
+      background: transparent; border: 2px solid transparent; border-radius: 14px;
+      padding: 10px 6px; font-family: inherit; font-size: 0.88rem; font-weight: 800;
+      color: var(--muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
+      transition: all 0.16s ease;
+    }
+    .l-tab-btn span.ico { font-size: 1.35rem; line-height: 1.1; }
+    .l-tab-btn.active {
+      background: #fff; color: var(--letter-color); border-color: var(--letter-color);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .letter-tab-body { padding: 16px; display: none; animation: fadeIn 0.2s ease; }
+    .letter-tab-body.active { display: block; }
+
+    /* Studio inner layout */
+    .studio-grid { display: grid; grid-template-columns: 1fr 1.45fr; gap: 16px; }
+    @media (max-width: 920px) { .studio-grid { grid-template-columns: 1fr; } }
+
+    .giant-letter-box { background: var(--letter-bg); border: 2px solid var(--letter-color); border-radius: 20px; padding: 14px; text-align: center; margin-bottom: 12px; }
+    .giant-char { font-size: 6.4rem; font-weight: 900; line-height: 1.1; color: var(--letter-color); cursor: pointer; }
+    .articulation-box { background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 14px; padding: 11px 13px; margin-bottom: 12px; font-size: 0.92rem; }
+    .keyword-card { background: #f8fafc; border: 1.5px solid var(--border); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .keyword-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .keyword-emoji { font-size: 2.6rem; background: #fff; width: 62px; height: 62px; border-radius: 14px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); }
+    .keyword-word { font-size: 1.85rem; font-weight: 900; }
+    .hl { color: var(--letter-color); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .syllables-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .syllable-chip { padding: 6px 13px; border-radius: 10px; font-size: 1.2rem; font-weight: 800; border: none; cursor: pointer; }
+    .syl-0 { background: #dbeafe; color: #1e40af; } .syl-1 { background: #fef3c7; color: #92400e; }
+    .syl-2 { background: #dcfce7; color: #166534; } .syl-3 { background: #fce7f3; color: #9d174d; }
+
+    .state-group { margin-bottom: 12px; }
+    .state-group-label { font-size: 0.85rem; font-weight: 800; color: var(--muted); margin-bottom: 6px; }
+    .states-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(78px, 1fr)); gap: 7px; }
+    .state-tile { background: #f8fafc; border: 2px solid var(--border); border-radius: 14px; padding: 8px 4px; text-align: center; cursor: pointer; }
+    .state-tile.active { background: var(--letter-color); border-color: var(--letter-color); color: #fff; }
+    .state-char { font-size: 1.85rem; font-weight: 900; line-height: 1.25; display: block; }
+    .state-label { font-size: 0.72rem; font-weight: 700; opacity: 0.88; }
+
+    .gesture-panel { background: linear-gradient(135deg, #fdf2f8 0%, #fff1f2 100%); border: 2px solid #fbcfe8; border-radius: 18px; padding: 12px; display: flex; gap: 12px; align-items: center; margin-top: 10px; }
+    @media (max-width: 560px) { .gesture-panel { flex-direction: column; text-align: center; } }
+    .gesture-svg-wrap { width: 98px; height: 98px; background: #fff; border-radius: 14px; border: 2px solid #f9a8d4; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .gesture-info h4 { margin: 0 0 3px; color: #9d174d; font-size: 0.98rem; }
+    .gesture-info p { margin: 0; font-size: 0.88rem; color: #334155; }
+
+    .positions-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    @media (max-width: 680px) { .positions-grid { grid-template-columns: repeat(2, 1fr); } }
+    .pos-card { background: #f8fafc; border: 2px solid var(--border); border-radius: 14px; padding: 9px; text-align: center; cursor: pointer; }
+    .pos-title { font-size: 0.75rem; font-weight: 800; color: var(--muted); }
+    .pos-form { font-size: 2.1rem; font-weight: 900; color: var(--letter-color); line-height: 1.2; }
+    .pos-example { font-size: 1.15rem; font-weight: 800; }
+
+    /* Writing Tab (14 States!) */
+    .writing-states-bar {
+      display: flex; flex-direction: column; gap: 8px; background: #f8fafc;
+      border: 1.5px solid var(--border); border-radius: 16px; padding: 12px; margin-bottom: 12px;
+    }
+    .w-group-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .w-group-lbl { font-size: 0.78rem; font-weight: 900; color: var(--muted); min-width: 82px; }
+    .w-state-btn {
+      background: #fff; border: 2px solid var(--border); border-radius: 10px; padding: 5px 12px;
+      font-family: inherit; font-size: 1.15rem; font-weight: 900; cursor: pointer; color: var(--text);
+    }
+    .w-state-btn.active { background: var(--letter-color); color: #fff; border-color: var(--letter-color); }
+
+    .writing-tools-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .color-dot { width: 30px; height: 30px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px #cbd5e1; cursor: pointer; }
+    .color-dot.active { box-shadow: 0 0 0 3px #0f172a; transform: scale(1.1); }
+    .canvas-wrapper { position: relative; background: #fff; border: 3px solid #94a3b8; border-radius: 18px; overflow: hidden; height: 340px; touch-action: none; }
+    #arFoussaCanvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+    .stamp-badge { position: absolute; top: 14px; left: 14px; background: #dcfce7; color: #166534; border: 2px solid #22c55e; padding: 7px 14px; border-radius: 999px; font-weight: 900; display: none; pointer-events: none; }
+
+    /* ==================== DRAG & DROP TRAINING TAB ==================== */
+    .dnd-sub-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; justify-content: center; }
+    .dnd-pill { background: #f1f5f9; border: 2px solid var(--border); border-radius: 12px; padding: 8px 14px; font-family: inherit; font-weight: 800; font-size: 0.88rem; cursor: pointer; }
+    .dnd-pill.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+    .dnd-stage { background: #faf5ff; border: 2px solid #ddd6fe; border-radius: 18px; padding: 16px; }
+    .dnd-bank {
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+      background: #fff; border: 2px dashed #c4b5fd; border-radius: 16px; padding: 14px; margin: 14px 0; min-height: 76px;
+    }
+    .drag-tile {
+      min-width: 68px; padding: 10px 16px; background: #fff; border: 3px solid var(--letter-color);
+      border-radius: 14px; font-size: 1.75rem; font-weight: 900; color: var(--letter-color);
+      cursor: grab; touch-action: none; user-select: none; text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08); transition: transform 0.12s;
+    }
+    .drag-tile.selected-tap { background: #fef08a; border-color: #d97706; transform: scale(1.07); }
+    .drag-tile.used { opacity: 0.25; pointer-events: none; border-style: dashed; }
+
+    .dnd-targets-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;
+    }
+    .dnd-target-card {
+      background: #fff; border: 2px solid var(--border); border-radius: 16px; padding: 12px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
+    }
+    .dnd-pos-lbl { font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+    .dnd-word-row { font-size: 1.7rem; font-weight: 900; color: #0f172a; display: flex; align-items: center; justify-content: center; gap: 3px; flex-wrap: wrap; }
+    .drop-zone {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 64px; height: 48px; padding: 0 8px; border: 2.5px dashed #7c3aed;
+      border-radius: 12px; background: #f5f3ff; color: #5b21b6; font-weight: 900; font-size: 1.5rem;
+      transition: all 0.15s;
+    }
+    .drop-zone.hover-over { background: #ddd6fe; transform: scale(1.06); }
+    .drop-zone.filled { border-style: solid; border-color: #16a34a; background: #dcfce7; color: #166534; }
+    .drop-zone.shake { animation: shakeAnim 0.35s ease; border-color: #e11d48; background: #ffe4e6; }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* ==================== GENERAL GAMES, MATH & PRINT STYLES ==================== */
+    .main-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 9px; margin-bottom: 16px; }
+    .tab-btn { background: var(--card); border: 2px solid var(--border); border-radius: 14px; padding: 11px 10px; font-family: inherit; font-size: 0.92rem; font-weight: 800; color: var(--text); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .games-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .game-card-btn { background: #fff; border: 2px solid var(--border); border-radius: 16px; padding: 12px; text-align: right; font-family: inherit; cursor: pointer; }
+    .game-card-btn.active { background: #ede9fe; border-color: var(--purple); }
+    .game-card-btn h4 { margin: 0 0 3px; color: #4c1d95; font-size: 0.95rem; }
+    .game-card-btn p { margin: 0; color: var(--muted); font-size: 0.78rem; }
+    .game-stage { background: #fff; border-radius: 20px; padding: 20px; border: 2px solid var(--border); box-shadow: var(--shadow); min-height: 340px; }
+    .game-options-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 18px 0; }
+    .big-choice-btn { min-width: 96px; padding: 14px 18px; border-radius: 16px; border: 3px solid var(--border); background: #f8fafc; font-family: inherit; font-size: 1.5rem; font-weight: 900; cursor: pointer; }
+    .big-choice-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .big-choice-btn.wrong { background: #ffe4e6; border-color: #e11d48; color: #9f1239; }
+    .feedback-banner { padding: 12px 16px; border-radius: 12px; font-weight: 800; text-align: center; margin-top: 12px; display: none; }
+    .feedback-banner.ok { display: block; background: #dcfce7; color: #166534; }
+    .feedback-banner.err { display: block; background: #ffe4e6; color: #9f1239; }
+    .steps-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+    @media (max-width: 680px) { .steps-bar { grid-template-columns: repeat(2, 1fr); } }
+    .step-box { padding: 10px; border-radius: 12px; background: #f1f5f9; text-align: center; font-weight: 800; font-size: 0.85rem; }
+    .step-box.active { background: #fef3c7; border: 2px solid #f59e0b; color: #92400e; }
+    .step-box.done { background: #dcfce7; color: #166534; }
+    .mini-canvas-wrap { width: 100%; max-width: 520px; height: 190px; margin: 10px auto; border: 2px solid #94a3b8; border-radius: 14px; overflow: hidden; background: #fff; touch-action: none; }
+    #arMiniDictationCanvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+
+    .routine-table-wrap { overflow-x: auto; }
+    table.routine-table { width: 100%; border-collapse: collapse; text-align: center; min-width: 880px; }
+    table.routine-table th, table.routine-table td { border: 1px solid var(--border); padding: 8px 5px; }
+    table.routine-table th { background: #1e3a8a; color: #fff; font-size: 0.84rem; }
+    table.routine-table td.row-head { background: #eff6ff; font-weight: 900; font-size: 1.45rem; }
+    table.routine-table td.cell-syl { font-size: 1.38rem; font-weight: 800; cursor: pointer; }
+    table.routine-table td.cell-syl.spotlight { background: #e11d48 !important; color: #fff !important; }
+
+    /* MATH MODULE STYLES */
+    .number-ribbon { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; direction: ltr; }
+    .num-pill { width: 46px; height: 48px; border-radius: 12px; border: 2px solid var(--border); background: #fff; font-family: 'Segoe UI', Arial, sans-serif; font-size: 1.3rem; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .num-pill.is-zero { border-color: #94a3b8; color: #475569; }
+    .num-pill.is-ten { border-color: var(--ten); color: var(--ten); background: var(--ten-bg); }
+    .num-pill.is-twenty { border-color: var(--twenty); color: var(--twenty); background: var(--twenty-bg); }
+    .num-pill.active { background: var(--primary) !important; color: #fff !important; border-color: var(--primary) !important; }
+    .num-pill.is-ten.active { background: var(--ten) !important; border-color: var(--ten) !important; }
+    .num-pill.is-twenty.active { background: var(--twenty) !important; border-color: var(--twenty) !important; }
+
+    .num-studio-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 16px; }
+    @media (max-width: 960px) { .num-studio-grid { grid-template-columns: 1fr; } }
+    .giant-num-box { background: linear-gradient(145deg, #eff6ff 0%, #ecfdf5 100%); border: 2.5px solid #93c5fd; border-radius: 20px; padding: 16px; text-align: center; margin-bottom: 14px; }
+    .giant-num-row { display: flex; align-items: center; justify-content: center; gap: 18px; direction: ltr; }
+    .nav-arrow-btn { width: 42px; height: 42px; border-radius: 50%; border: 2px solid #93c5fd; background: #fff; font-size: 1.2rem; font-weight: 900; cursor: pointer; color: #1e40af; }
+    .giant-num { font-size: 5.8rem; font-weight: 900; line-height: 1.05; font-family: 'Segoe UI', Arial, sans-serif; cursor: pointer; }
+    .digit-ten { color: var(--ten); } .digit-unit { color: var(--unit); }
+    .pv-table { width: 100%; max-width: 240px; margin: 12px auto 4px; border-collapse: collapse; background: #fff; direction: ltr; }
+    .pv-table th, .pv-table td { border: 2px solid #334155; padding: 5px 10px; text-align: center; font-weight: 900; }
+    .pv-table th { font-size: 0.84rem; direction: rtl; }
+    .pv-table td { font-size: 1.7rem; font-family: 'Segoe UI', Arial, sans-serif; }
+    .blocks-stage { direction: ltr; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 16px; padding: 14px; margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; justify-content: center; min-height: 165px; }
+    .ten-bar-col { display: flex; flex-direction: column; border: 2px solid #047857; border-radius: 4px; overflow: hidden; background: #10b981; }
+    .ten-bar-cell { width: 24px; height: 14px; border-bottom: 1.5px solid #047857; background: #34d399; }
+    .ten-bar-cell:last-child { border-bottom: none; }
+    .unit-sq-grid { display: flex; flex-wrap: wrap; gap: 5px; max-width: 155px; align-items: center; direction: ltr; }
+    .unit-sq { width: 24px; height: 24px; border: 2px solid #1d4ed8; border-radius: 4px; background: #60a5fa; }
+    .ten-frame-box { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 14px; padding: 10px; margin-bottom: 10px; }
+    .ten-frame-title { font-size: 0.82rem; font-weight: 800; margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .ten-frame-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; direction: ltr; }
+    .tf-cell { height: 44px; border: 2px solid #94a3b8; border-radius: 10px; background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .counter-dot { width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 -3px 0 rgba(0,0,0,0.18); }
+    .dot-ten { background: #10b981; border: 2px solid #047857; } .dot-unit { background: #3b82f6; border: 2px solid #1d4ed8; }
+    .dot-second { background: #f59e0b; border: 2px solid #b45309; }
+    .dot-crossed { background: #ffe4e6; border: 2px dashed #e11d48; position: relative; }
+    .dot-crossed::after { content: '✕'; color: #e11d48; font-weight: 900; font-size: 1.15rem; line-height: 24px; display: block; text-align: center; }
+
+    .op-workbench { background: #f8fafc; border: 2px solid var(--border); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+    .equation-banner { display: flex; align-items: center; justify-content: center; gap: clamp(6px, 2vw, 16px); direction: ltr; flex-wrap: nowrap; width: 100%; padding: 10px 6px; background: #fff; border: 2px solid #cbd5e1; border-radius: 16px; }
+    .eq-box { min-width: clamp(48px, 14vw, 70px); height: clamp(48px, 14vw, 66px); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: clamp(1.5rem, 5vw, 2.2rem); font-weight: 900; font-family: 'Segoe UI', Arial, sans-serif; }
+    .eq-num { border: 3px solid #2563eb; background: #eff6ff; color: #1e3a8a; }
+    .eq-op { font-size: clamp(1.6rem, 5vw, 2.4rem); font-weight: 900; min-width: 28px; text-align: center; }
+    .eq-res { border: 3px solid #f59e0b; background: #fef3c7; color: #92400e; }
+    .op-controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; width: 100%; }
+    .ctrl-panel { background: #fff; border: 1.8px solid var(--border); border-radius: 14px; padding: 10px 12px; text-align: center; }
+    .ctrl-panel-title { font-size: 0.84rem; font-weight: 800; color: var(--muted); margin-bottom: 8px; }
+    .op-choice-row { display: flex; gap: 8px; justify-content: center; }
+    .op-mode-btn { flex: 1; padding: 10px 8px; border-radius: 12px; border: 2.5px solid var(--border); background: #f8fafc; font-family: inherit; font-weight: 900; font-size: 0.96rem; cursor: pointer; }
+    .op-mode-btn.plus.active { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .op-mode-btn.minus.active { background: #ffe4e6; border-color: #e11d48; color: #9f1239; }
+    .arrow-stepper { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .arrow-btn { padding: 7px 14px; border-radius: 10px; border: 2px solid #cbd5e1; background: #f1f5f9; font-family: inherit; font-weight: 900; font-size: 0.92rem; cursor: pointer; }
+    .strategy-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 14px; }
+    .strategy-card { background: #fff; border: 2px solid var(--border); border-radius: 16px; padding: 14px; }
+    .strategy-card h4 { margin: 0 0 8px; font-size: 0.98rem; }
+    .make-ten-highlight { background: #ecfdf5; border-color: #10b981; }
+    .routine-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .mm-table { width: 100%; border-collapse: collapse; text-align: center; direction: ltr; }
+    .mm-table th, .mm-table td { border: 1px solid var(--border); padding: 7px 6px; font-weight: 800; }
+    .mm-table th { background: #1e40af; color: #fff; font-size: 0.85rem; direction: rtl; }
+    .mm-cell { cursor: pointer; font-size: 1.12rem; }
+    .mm-cell.spotlight { background: #e11d48 !important; color: #fff !important; }
+
+    /* ==================== PRINTABLE A4 WORKBOOK STYLES ==================== */
+    .print-toolbar { background: #fff; border-radius: var(--radius); padding: 16px 20px; border: 2px solid #bfdbfe; box-shadow: var(--shadow); margin-bottom: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .printable-container { display: flex; flex-direction: column; gap: 24px; align-items: center; }
+    .a4-sheet {
+      width: 210mm; height: 274mm; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px;
+      padding: 7mm 10mm; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1); color: #0f172a;
+      display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+      page-break-after: always; break-after: page;
+    }
+    .a4-sheet:last-child { page-break-after: auto; break-after: auto; }
+    @media (max-width: 820px) { .a4-sheet { width: 100%; height: auto; padding: 14px; } }
+    .sheet-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #1e40af; padding-bottom: 5px; margin-bottom: 8px; }
+    .sheet-title { font-size: 1.08rem; font-weight: 900; color: #1e40af; }
+    .sheet-meta { font-size: 0.84rem; font-weight: 700; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .crayon-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 999px; font-size: 0.82rem; font-weight: 900; border: 2px solid currentColor; background: #fff; }
+    .ws-box { border: 2px solid #94a3b8; border-radius: 12px; padding: 8px 10px; background: #fff; margin-bottom: 8px; }
+    .ws-box-title { font-size: 0.86rem; font-weight: 900; color: #0f766e; margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; }
+    .hollow-letter { font-size: 5.4rem; font-weight: 900; line-height: 1.02; color: #fff; -webkit-text-stroke: 2.6px #1e293b; paint-order: stroke fill; text-align: center; margin: 2px 0; }
+    .hollow-num { font-size: 5rem; font-weight: 900; line-height: 1; color: #fff; -webkit-text-stroke: 2.6px #1e40af; paint-order: stroke fill; font-family: 'Segoe UI', Arial, sans-serif; direction: ltr; display: inline-block; }
+    .train-row { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 4px; }
+    .train-car { border: 2px dashed #475569; border-radius: 10px; padding: 3px 11px; font-size: 1.28rem; font-weight: 900; color: #0f172a; background: #f8fafc; }
+    .bubbles-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 4px; }
+    .bubble-circle { height: 44px; border: 2.2px dashed #334155; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.55rem; font-weight: 900; color: #0f172a; }
+    .ws-states-section { display: flex; flex-direction: column; gap: 6px; }
+    .ws-states-row { display: grid; gap: 6px; }
+    .ws-state-cell { border: 1.8px solid #64748b; border-radius: 10px; padding: 4px 3px; text-align: center; background: #fff; }
+    .ws-state-char { font-size: 1.5rem; font-weight: 900; display: block; line-height: 1.2; }
+    .ws-state-name { font-size: 0.68rem; font-weight: 800; color: #334155; display: block; }
+    .ws-state-hint { font-size: 0.65rem; color: #475569; font-weight: 700; }
+    .ws-pos-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .ws-pos-cell { border: 1.8px solid #94a3b8; border-radius: 10px; padding: 6px; text-align: center; }
+    .ws-pos-lbl { font-size: 0.74rem; color: #475569; font-weight: 800; }
+    .ws-pos-word { font-size: 1.4rem; font-weight: 900; margin-top: 2px; }
+    .mood-bar { display: flex; justify-content: space-around; align-items: center; border: 1.8px dashed #94a3b8; border-radius: 10px; padding: 5px; font-weight: 800; font-size: 0.85rem; }
+    .ws-footer { border-top: 1.5px dashed #94a3b8; padding-top: 5px; margin-top: 4px; display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 800; color: #334155; }
+
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+    .modal-backdrop.show { display: flex; }
+    .modal-card { background: #fff; border-radius: 22px; max-width: 460px; width: 100%; padding: 22px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+
+    @page { size: A4 portrait; margin: 6mm; }
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: #fff !important; font-size: 14px !important; }
+      header, #portalView, .app-top-nav, .main-tabs, .print-toolbar, .modal-backdrop, .letter-app-shell { display: none !important; }
+      .module-root:not(.active-module) { display: none !important; }
+      .module-root.active-module .section-panel:not(.print-panel) { display: none !important; }
+      .module-root.active-module .print-panel { display: block !important; }
+      .container { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
+      .printable-container { gap: 0 !important; }
+      .a4-sheet { border: none !important; box-shadow: none !important; border-radius: 0 !important; width: 100% !important; height: 274mm !important; padding: 4mm 6mm !important; margin: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1 id="globalHeaderTitle">🎓 البوابة التعليمية الشاملة — السنة الأولى ابتدائي (الجزائر)</h1>
+      <p>إعداد وتصميم: شمس الدين سليمان — بلدية سبقاق</p>
+    </div>
+    <div class="header-controls">
+      <button class="toggle-btn home-btn" id="goHomeBtn" onclick="goHomePortal()">🏠 الرئيسية</button>
+      <div class="pill-badge">⭐ النجوم: <span id="starCount">0</span></div>
+      <button class="toggle-btn" id="weakModeBtn" onclick="toggleWeakMode()">
+        🧩 وضع التلميذ الضعيف: <span id="weakModeLabel">مغلق</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- ==================== PORTAL START VIEW ==================== -->
+  <section id="portalView">
+    <div class="portal-hero">
+      <h2>مرحباً بكم في حقيبة المراجعة والتثبيت الذكية (س1 ابتدائي)</h2>
+      <p class="sub">
+        منصة تعليمية بتصميم تطبيق الهاتف + كراريس PDF جاهزة للطباعة والتلوين بالأقلام، مبنية وفق المناهج الرسمية والوثائق البيداغوجية الجزائرية.
+      </p>
+      <div class="author-card">
+        <span class="author-badge">👨‍💻 المبرمج والمصمم البيداغوجي</span>
+        <span>إعداد: <strong>شمس الدين سليمان</strong> — <strong>بلدية سبقاق</strong></span>
+      </div>
+    </div>
+    <div class="subjects-grid" id="portalSubjectsGrid"></div>
+    <div class="portal-footer-note">
+      🔧 <strong>قابلية التطوير المستقبلي:</strong> هذه البوابة مصممة بهيكلة معيارية تتيح إضافة بقية مواد السنة الأولى ابتدائي لاحقاً بسلاسة.
+    </div>
+  </section>
+
+  <!-- ==================== MODULE 1: ARABIC (MOBILE APP LAYOUT!) ==================== -->
+  <div id="module-arabic" class="module-root">
+    <!-- Top App Navigation for Arabic Section -->
+    <div class="app-top-nav">
+      <button class="app-nav-pill active" id="arNavLettersBtn" onclick="arShowSection('home', this)">🔲 مربعات الحروف (12)</button>
+      <button class="app-nav-pill" onclick="arShowSection('games', this)">🎮 ألعاب شاملة</button>
+      <button class="app-nav-pill" onclick="arShowSection('routine', this)">⚡ لوحة القراءة السريعة</button>
+      <button class="app-nav-pill" onclick="arShowSection('print', this)" style="color:#be123c;">🖨️ كراس الطباعة PDF</button>
+    </div>
+
+    <!-- VIEW A: HOME GRID OF LETTERS + DEDICATED LETTER PAGE -->
+    <section id="ar-sec-home" class="section-panel active">
+      <!-- 1) Grid of 12 Letter Tiles -->
+      <div id="arLettersGridView">
+        <div class="unit-filters">
+          <button class="filter-chip active" onclick="arFilterUnit('all', this)">كل حروف الفصل 1 (12)</button>
+          <button class="filter-chip" onclick="arFilterUnit('u2', this)">🏫 المقطع 02: المدرسة (6)</button>
+          <button class="filter-chip" onclick="arFilterUnit('u3', this)">🌳 المقطع 03: الحي والقرية (6)</button>
+        </div>
+        <div class="letters-home-grid" id="arLettersHomeGrid"></div>
+      </div>
+
+      <!-- 2) Dedicated Single-Letter Mastery App Page (Opens on Tile Click!) -->
+      <div id="arSingleLetterView" style="display:none;">
+        <div class="letter-app-shell">
+          <div class="letter-app-topbar">
+            <button class="back-grid-btn" onclick="arBackToGrid()">⬅️ مربعات الحروف</button>
+            <div class="letter-app-title">
+              <span id="arTopCharBadge" style="font-size:1.7rem;">م</span>
+              <span id="arTopNameText">حرف الميم</span>
+            </div>
+            <button class="speak-btn" onclick="arSpeakCurrentLetter()">🔊 استمع للحرف</button>
+          </div>
+
+          <!-- Mobile-App Inner Tabs -->
+          <div class="letter-inner-tabs">
+            <button class="l-tab-btn active" onclick="arSwitchLetterTab('states', this)">
+              <span class="ico">🎵</span><span>الحالات والإشارات</span>
+            </button>
+            <button class="l-tab-btn" onclick="arSwitchLetterTab('write', this)">
+              <span class="ico">✍️</span><span>الكتابة (14 حالة)</span>
+            </button>
+            <button class="l-tab-btn" onclick="arSwitchLetterTab('drag', this)">
+              <span class="ico">🧩</span><span>اسحب وتدرّب</span>
+            </button>
+            <button class="l-tab-btn" onclick="arSwitchLetterTab('letterprint', this)">
+              <span class="ico">📄</span><span>بطاقة PDF</span>
+            </button>
+          </div>
+
+          <!-- INNER TAB 1: STATES, GESTURES & POSITIONS -->
+          <div id="ar-ltab-states" class="letter-tab-body active">
+            <div class="studio-grid">
+              <div>
+                <div class="giant-letter-box">
+                  <div id="arStudioUnitBadge" style="font-size:0.8rem; font-weight:800; color:var(--letter-color);">المقطع 02</div>
+                  <div class="giant-char" id="arGiantChar" onclick="arSpeakCurrentLetter()">م</div>
+                  <div style="font-size:0.84rem; font-weight:800; color:var(--muted);" id="arColorSuggestText">🖍️ لون التثبيت: أزرق سماوي</div>
+                </div>
+
+                <div class="articulation-box">
+                  <strong>🗣️ المخرج الصوتي:</strong>
+                  <div id="arArticulationText" style="margin-top:3px;"></div>
+                </div>
+
+                <div class="keyword-card">
+                  <div class="keyword-top">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                      <div class="keyword-emoji" id="arKeywordEmoji">🏫</div>
+                      <div>
+                        <div style="font-size:0.78rem; color:var(--muted); font-weight:700;">الكلمة المرجعية</div>
+                        <div class="keyword-word" id="arKeywordWord">مَدْرَسَة</div>
+                      </div>
+                    </div>
+                    <button class="speak-btn secondary" onclick="arSpeakKeyword()">🔊 الكلمة</button>
+                  </div>
+                  <div style="font-size:0.8rem; font-weight:800; color:var(--muted);">👏 التقطيع المقطعي (انقر لسماع المقطع):</div>
+                  <div class="syllables-row" id="arSyllablesRow"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="state-group">
+                  <div class="state-group-label">1. الحركات القصيرة والسكون (مع همزة الوصل لتصحيح المخرج):</div>
+                  <div class="states-grid" id="arShortStatesGrid"></div>
+                </div>
+                <div class="state-group">
+                  <div class="state-group-label">2. الحركات الطويلة (المدود):</div>
+                  <div class="states-grid" id="arLongStatesGrid"></div>
+                </div>
+                <div class="state-group">
+                  <div class="state-group-label">3. التنوين بأنواعه الثلاثة (فتح، ضم، كسر):</div>
+                  <div class="states-grid" id="arTanweenStatesGrid"></div>
+                </div>
+
+                <div class="gesture-panel">
+                  <div class="gesture-svg-wrap" id="arGestureSvgWrap"></div>
+                  <div class="gesture-info">
+                    <h4 id="arGestureTitle">✋ الإشارة الجسدية المساعدة</h4>
+                    <p id="arGestureDesc"></p>
+                  </div>
+                </div>
+
+                <div style="font-weight:800; font-size:0.9rem; margin-top:12px; color:#0f172a;">🧩 مواضع الحرف في الكلمة (انقر لسماع المثال):</div>
+                <div class="positions-grid" id="arPositionsGrid"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- INNER TAB 2: WRITE LETTER IN ALL 14 STATES (POSITIONS + HARAKAT + MADD + TANWEEN!) -->
+          <div id="ar-ltab-write" class="letter-tab-body">
+            <div class="writing-states-bar" id="arWritingStatesBar"></div>
+            <div class="writing-tools-bar">
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <span style="font-size:0.84rem; font-weight:800; color:var(--muted);">لون القلم:</span>
+                <div class="color-dot active" id="arSuggestedPenDot" style="background:#2563eb;" onclick="arSetPenColor(AR_LETTERS[arLetterIdx].colorHex, this)"></div>
+                <div class="color-dot" style="background:#dc2626;" onclick="arSetPenColor('#dc2626', this)"></div>
+                <div class="color-dot" style="background:#16a34a;" onclick="arSetPenColor('#16a34a', this)"></div>
+                <div class="color-dot" style="background:#1e293b;" onclick="arSetPenColor('#1e293b', this)"></div>
+                <button class="tool-btn" id="arEraserBtn" onclick="arToggleEraser()">🧽 ممحاة</button>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="tool-btn active" id="arGuideToggleBtn" onclick="arToggleGuide()">👻 الظل</button>
+                <button class="tool-btn" onclick="arClearFoussaCanvas()">🗑️ مسح</button>
+                <button class="speak-btn secondary" onclick="arRewardWriting()">🌟 أحسنت (+1 نجمة)</button>
+              </div>
+            </div>
+            <div class="canvas-wrapper">
+              <canvas id="arFoussaCanvas"></canvas>
+              <div class="stamp-badge" id="arWritingStamp">🌟 ممتاز! كتابة متقنة</div>
+            </div>
+            <div style="font-size:0.82rem; color:var(--muted); margin-top:8px; font-weight:700;" id="arFoussaGuideText"></div>
+          </div>
+
+          <!-- INNER TAB 3: DRAG & DROP INTERACTIVE TRAINING -->
+          <div id="ar-ltab-drag" class="letter-tab-body">
+            <div class="dnd-sub-nav">
+              <button class="dnd-pill active" onclick="arSwitchDndMode('positions', this)">1️⃣ اسحب الحرف لموضعه</button>
+              <button class="dnd-pill" onclick="arSwitchDndMode('train', this)">2️⃣ قطار المواضع (أول/وسط/آخر)</button>
+              <button class="dnd-pill" onclick="arSwitchDndMode('sounds', this)">3️⃣ تحدي الأذن (اسحب المقطع المسموع)</button>
+            </div>
+            <div class="dnd-stage" id="arDndStage"></div>
+          </div>
+
+          <!-- INNER TAB 4: SINGLE LETTER PDF PRINT -->
+          <div id="ar-ltab-letterprint" class="letter-tab-body" style="text-align:center;">
+            <div style="background:#f8fafc; border:2px dashed #94a3b8; border-radius:18px; padding:20px; max-width:560px; margin:10px auto;">
+              <div style="font-size:2.6rem;">🖨️ 📄</div>
+              <h3 style="margin:6px 0; color:#1e3a8a;" id="arLetterPrintHeading">طباعة بطاقة الحرف (صفحتان A4)</h3>
+              <p style="color:#475569; font-size:0.92rem; font-weight:600;">
+                تتضمن البطاقة: الحرف المفرغ للتلوين بلونه المميز، جميع الحالات الـ 10 بالتنوين الثلاثة، فقاعات التمييز، و4 أسطر فسح مضبوطة النقاط، وجاهزة للتلوين بالأقلام.
+              </p>
+              <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px;">
+                <button class="speak-btn accent" onclick="arPrintCurrentLetterPDF()">🖨️ طباعة / حفظ هذا الحرف PDF</button>
+                <button class="tool-btn" onclick="arShowSection('print', document.querySelectorAll('#module-arabic .app-nav-pill')[3])">👁️ معاينة قبل الطباعة</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW B: GENERAL ARABIC GAMES -->
+    <section id="ar-sec-games" class="section-panel">
+      <div class="games-nav">
+        <button class="game-card-btn active" onclick="arSwitchGame('phonemic', this)"><h4>1️⃣ أين يسكن الحرف؟</h4><p>الوعي الصوتي (أول / وسط / آخر)</p></button>
+        <button class="game-card-btn" onclick="arSwitchGame('syllable', this)"><h4>2️⃣ قطار المقاطع والتركيب</h4><p>جمع المقاطع الملونة لتكوين كلمة</p></button>
+        <button class="game-card-btn" onclick="arSwitchGame('confusable', this)"><h4>3️⃣ صائد المتشابهات</h4><p>التمييز بين المتقاربات (ب/ت، ج/ح، س/ش)</p></button>
+        <button class="game-card-btn" onclick="arSwitchGame('dictation', this)"><h4>4️⃣ الإملاء الوقائي (التذكر الرباعي)</h4><p>سماعي ← بصري ← نطقي ← كتابي</p></button>
+      </div>
+      <div class="game-stage" id="arGameStage"></div>
+    </section>
+
+    <!-- VIEW C: QUICK READING ROUTINE -->
+    <section id="ar-sec-routine" class="section-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>⚡ لوحة المراجعة اليومية الشاملة (الحالات الـ 10 كاملة بالتنوين الثلاثة)</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="speak-btn amber" onclick="arTriggerSpotlight()">🎯 اختر مقطعاً عشوائياً للتحدي</button>
+            <button class="tool-btn" onclick="arClearSpotlight()">إلغاء التحديد</button>
+          </div>
+        </div>
+        <div class="routine-table-wrap"><table class="routine-table" id="arRoutineTable"></table></div>
+      </div>
+    </section>
+
+    <!-- VIEW D: ARABIC PRINTABLE WORKBOOK -->
+    <section id="ar-sec-print" class="section-panel print-panel">
+      <div class="print-toolbar">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <h3 style="margin:0 0 3px; color:#1e3a8a;">🖨️ كراس البطل الصغير للغة العربية (صفحتان لكل حرف + ترميز لوني)</h3>
+            <p style="margin:0; font-size:0.85rem; color:var(--muted);">الحرف المفرغ للتلوين، الحالات الـ 10 كاملة بالتنوين، 4 أسطر فسح مضبوطة النقاط، والمواضع.</p>
+          </div>
+          <button class="speak-btn accent" onclick="window.print()">🖨️ طباعة / حفظ بصيغة PDF</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="tool-btn active" id="arPmSingle" onclick="arSetPrintMode('single', this)">📄 الحرف المختار (صفحتان)</button>
+          <button class="tool-btn" id="arPmU2" onclick="arSetPrintMode('u2', this)">🏫 كراس المقطع 02: المدرسة</button>
+          <button class="tool-btn" id="arPmU3" onclick="arSetPrintMode('u3', this)">🌳 كراس المقطع 03: الحي والقرية</button>
+          <button class="tool-btn" id="arPmAll" onclick="arSetPrintMode('all', this)">📚 الكراس الشامل للفصل 1 (28 صفحة)</button>
+        </div>
+      </div>
+      <div class="printable-container" id="arPrintableArea"></div>
+    </section>
+  </div>
+
+  <!-- ==================== MODULE 2: MATHEMATICS ==================== -->
+  <div id="module-math" class="module-root">
+    <div class="main-tabs">
+      <button class="tab-btn active" onclick="mathSwitchTab('numbers', this)">🔢 مختبر الأعداد (0 – 20)</button>
+      <button class="tab-btn" onclick="mathSwitchTab('operations', this)">➕➖ معمل الجمع والطرح المنظم</button>
+      <button class="tab-btn" onclick="mathSwitchTab('games', this)">🎮 ألعاب دفتر الأنشطة (5 ألعاب)</button>
+      <button class="tab-btn" onclick="mathSwitchTab('mental', this)">⚡ الحساب الذهني والضعف/النصف</button>
+      <button class="tab-btn" onclick="mathSwitchTab('print', this)" style="border-color:#e11d48; color:#be123c;">🖨️ كراس الطباعة PDF (26 صفحة)</button>
+    </div>
+
+    <section id="math-tab-numbers" class="section-panel active">
+      <div class="card">
+        <div class="card-title">
+          <span>📏 اختر أي عدد من الشريط العددي (0 إلى 20):</span>
+          <span style="font-size:0.82rem; color:var(--muted);">🟢 عمود العشرة يساراً | 🔵 مربعات الوحدات يميناً | 🟠 العدد 20</span>
+        </div>
+        <div class="number-ribbon" id="mathNumberRibbon"></div>
+      </div>
+      <div class="num-studio-grid">
+        <div class="card">
+          <div class="giant-num-box">
+            <div style="font-size:0.84rem; font-weight:800; color:var(--ten);" id="mathUnitBadge">المقطع 01: الأعداد إلى 10</div>
+            <div class="giant-num-row">
+              <button class="nav-arrow-btn" onclick="if(mathNum>0) mathSelectNumber(mathNum-1)">◀</button>
+              <div class="giant-num" id="mathGiantNumDisplay" onclick="mathSpeakNumber(mathNum)">14</div>
+              <button class="nav-arrow-btn" onclick="if(mathNum<20) mathSelectNumber(mathNum+1)">▶</button>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-top:4px; flex-wrap:wrap;">
+              <strong id="mathWordDisplay" style="font-size:1.3rem; color:#1e3a8a;">أَرْبَعَةَ عَشَرَ</strong>
+              <button class="speak-btn" onclick="mathSpeakNumber(mathNum)">🔊 استمع</button>
+            </div>
+            <table class="pv-table">
+              <thead><tr><th style="background:#ecfdf5; color:#047857;">العشرات (ع) — يساراً</th><th style="background:#eff6ff; color:#1d4ed8;">الوحدات (و) — يميناً</th></tr></thead>
+              <tbody><tr><td class="digit-ten" id="mathPvTens">1</td><td class="digit-unit" id="mathPvUnits">4</td></tr></tbody>
+            </table>
+          </div>
+          <div style="background:#fffbeb; border:1.5px solid #fde68a; border-radius:14px; padding:12px;">
+            <strong style="color:#92400e;">🌸 الكتابات الجمعية للعدد:</strong>
+            <div id="mathPairsList" style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px;"></div>
+            <div id="mathParityDouble" style="margin-top:8px; font-size:0.88rem; font-weight:800; color:#065f46;"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>🧱 التمثيل بعمود العشرات (يساراً) ومربعات الوحدات (يميناً):</span><button class="tool-btn" onclick="mathSelectNumber(0)">تصفير (0)</button></div>
+          <div class="blocks-stage" id="mathBlocksStage"></div>
+          <div class="card-title" style="margin-top:6px;"><span>🔴 علبة العشرة المزدوجة (انقر على الخانات للتعديل):</span></div>
+          <div id="mathInteractiveTenFrames"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="math-tab-operations" class="section-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>🧠 معمل الجمع والطرح الذكي (حتى 20)</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="tool-btn" onclick="mathLoadOp(3,'+',4)">جمع بسيط: <span class="math-expr">3 + 4</span></button>
+            <button class="tool-btn" onclick="mathLoadOp(8,'+',5)">🌟 المرور للعشرة: <span class="math-expr">8 + 5</span></button>
+            <button class="tool-btn" onclick="mathLoadOp(10,'+',6)">عشرة + وحدات: <span class="math-expr">10 + 6</span></button>
+            <button class="tool-btn" onclick="mathLoadOp(9,'-',4)">طرح بسيط: <span class="math-expr">9 - 4</span></button>
+            <button class="tool-btn" onclick="mathLoadOp(15,'-',3)">طرح على الشريط: <span class="math-expr">15 - 3</span></button>
+          </div>
+        </div>
+        <div class="op-workbench">
+          <div class="equation-banner">
+            <div class="eq-box eq-num" id="mathOpADisplay">8</div>
+            <div class="eq-op" id="mathOpSignDisplay" style="color:#16a34a;">+</div>
+            <div class="eq-box eq-num" id="mathOpBDisplay">5</div>
+            <div class="eq-op">=</div>
+            <div class="eq-box eq-res" id="mathOpResultDisplay">13</div>
+          </div>
+          <div class="op-controls-grid">
+            <div class="ctrl-panel"><div class="ctrl-panel-title">1️⃣ اختر نوع العملية:</div><div class="op-choice-row"><button class="op-mode-btn plus active" id="mathBtnPlus" onclick="mathSetOp('+')">➕ جمع (نزيد)</button><button class="op-mode-btn minus" id="mathBtnMinus" onclick="mathSetOp('-')">➖ طرح (ننقص)</button></div></div>
+            <div class="ctrl-panel"><div class="ctrl-panel-title">2️⃣ غيّر العدد الأول:</div><div class="arrow-stepper"><button class="arrow-btn" onclick="mathChangeOpNum('a', -1)">▼ أقل</button><strong class="math-expr" id="mathCtrlAVal" style="font-size:1.3rem;">8</strong><button class="arrow-btn" onclick="mathChangeOpNum('a', 1)">▲ أكثر</button></div></div>
+            <div class="ctrl-panel"><div class="ctrl-panel-title">3️⃣ غيّر العدد الثاني:</div><div class="arrow-stepper"><button class="arrow-btn" onclick="mathChangeOpNum('b', -1)">▼ أقل</button><strong class="math-expr" id="mathCtrlBVal" style="font-size:1.3rem;">5</strong><button class="arrow-btn" onclick="mathChangeOpNum('b', 1)">▲ أكثر</button></div></div>
+          </div>
+          <button class="speak-btn" onclick="mathSpeakOp()">🔊 اقرأ العملية بصوت واضح</button>
+        </div>
+        <div class="strategy-cards"><div class="strategy-card" id="mathOpTenFrameCard"></div><div class="strategy-card" id="mathOpSmartHintCard"></div></div>
+        <div class="strategy-card" style="margin-top:14px;"><h4>🦘 القفز على الشريط العددي (من 0 إلى 20):</h4><div id="mathOpNumberLineSvg"></div></div>
+      </div>
+    </section>
+
+    <section id="math-tab-games" class="section-panel">
+      <div class="games-nav">
+        <button class="game-card-btn active" onclick="mathSwitchGame('friends10', this)"><h4>1️⃣ أصدقاء الـ 10 والـ 20</h4><p>إيجاد المتمم بالاعتماد على العلبة</p></button>
+        <button class="game-card-btn" onclick="mathSwitchGame('blocks', this)"><h4>2️⃣ أعمدة العشرات والوحدات</h4><p>عمود العشرات يساراً والوحدات يميناً</p></button>
+        <button class="game-card-btn" onclick="mathSwitchGame('frog', this)"><h4>3️⃣ قفزات الضفدع (+ / -)</h4><p>العدّ التصاعدي والتنازلي على الشريط</p></button>
+        <button class="game-card-btn" onclick="mathSwitchGame('symbols', this)"><h4>4️⃣ الميزان الذكي (+ / - / &lt; / &gt;)</h4><p>التمييز بين الجمع والطرح والمقارنة</p></button>
+        <button class="game-card-btn" onclick="mathSwitchGame('wordprob', this)"><h4>5️⃣ مسائل الحياة اليومية</h4><p>تحويل القصة إلى عملية حسابية</p></button>
+      </div>
+      <div class="game-stage" id="mathGameStage"></div>
+    </section>
+
+    <section id="math-tab-mental" class="section-panel">
+      <div class="card">
+        <div class="card-title"><span>⚡ لوحة الحساب الذهني اليومي (5 دقائق)</span><div style="display:flex; gap:8px;"><button class="speak-btn amber" onclick="mathSpotlightCell()">🎯 تحدّي عشوائي سريع</button><button class="tool-btn" onclick="mathClearSpotlight()">إلغاء التحديد</button></div></div>
+        <div class="routine-grid">
+          <div><h4 style="margin:0 0 8px; color:#065f46;">🤝 أصدقاء العشرة (مكونات 10)</h4><table class="mm-table" id="mathFriends10Table"></table></div>
+          <div><h4 style="margin:0 0 8px; color:#1e40af;">👯 الضعف والنصف</h4><table class="mm-table" id="mathDoublesTable"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="math-tab-print" class="section-panel print-panel">
+      <div class="print-toolbar">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <h3 style="margin:0 0 3px; color:#1e40af;">🖨️ كراس البطل الصغير للرياضيات (صفحة مستقلة لكل عدد 0–20 + قسم كتابة الرقم)</h3>
+            <p style="margin:0; font-size:0.85rem; color:var(--muted);">إجمالي الكراس الشامل: 26 صفحة A4 (الغلاف + 21 صفحة للأعداد + 4 صفحات للعمليات والشهادة).</p>
+          </div>
+          <button class="speak-btn red" onclick="window.print()">🖨️ طباعة / حفظ بصيغة PDF</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="tool-btn active" id="mathMpSingle" onclick="mathSetPrintMode('single', this)">📄 العدد الحالي فقط (صفحة 1)</button>
+          <button class="tool-btn" id="mathMpU1" onclick="mathSetPrintMode('u1', this)">📘 الأعداد 0–10 (11 صفحة + غلاف)</button>
+          <button class="tool-btn" id="mathMpU2" onclick="mathSetPrintMode('u2', this)">📗 الأعداد 11–20 (10 صفحات + غلاف)</button>
+          <button class="tool-btn" id="mathMpOps" onclick="mathSetPrintMode('ops', this)">➕➖ أوراق الجمع والطرح والتحديات (4 صفحات)</button>
+          <button class="tool-btn" id="mathMpAll" onclick="mathSetPrintMode('all', this)">📚 الكراس الشامل كاملاً (26 صفحة)</button>
+        </div>
+        <div id="mathPrintPickerWrap" style="border-top:1px dashed #cbd5e1; padding-top:8px;">
+          <div style="font-size:0.82rem; font-weight:800; color:#475569; margin-bottom:6px;">اختر العدد لطباعة صفحته الفردية:</div>
+          <div class="number-ribbon" id="mathPrintNumberRibbon"></div>
+        </div>
+      </div>
+      <div class="printable-container" id="mathPrintableArea"></div>
+    </section>
+  </div>
+</div>
+
+<!-- Modal for Upcoming Modules -->
+<div class="modal-backdrop" id="upcomingModal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-card">
+    <div style="font-size:3rem;" id="modalIcon">🕌</div>
+    <h3 id="modalTitle" style="margin:6px 0; color:#1e3a8a;">المادة قيد الإعداد</h3>
+    <p id="modalDesc" style="color:#475569; font-size:0.95rem;"></p>
+    <p style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; padding:10px; font-size:0.85rem; color:#166534; font-weight:700;">هذه البوابة مهيأة برمجياً لإضافة هذه المادة لاحقاً بنفس التفاعلية وكراس الطباعة PDF.</p>
+    <button class="speak-btn" onclick="closeModal()">حسناً، فهمت</button>
+  </div>
+</div>
+
+<script>
+// ==================== 1. PORTAL & SHARED ENGINE ====================
+const AUTHOR_CREDIT = 'إعداد: شمس الدين سليمان — بلدية سبقاق';
+
+const SUBJECTS_REGISTRY = [
+  { id:'arabic', title:'اللغة العربية', subtitle:'تفتح مباشرة بمربعات الحروف الـ 12: الحركات والمدود والتنوين، لوحة كتابة شاملة بـ 14 حالة، وتدريبات السحب والإفلات + كراس 28 صفحة PDF.', icon:'📚', color:'#1d4ed8', bg:'#eff6ff', badge:'متاح ومطوّر ✓', ready:true },
+  { id:'math', title:'الرياضيات', subtitle:'الأعداد من 0 إلى 20 + عمود العشرات والوحدات + معمل الجمع والطرح الذكي + ألعاب دفتر الأنشطة + كراس 26 صفحة PDF.', icon:'🧮', color:'#059669', bg:'#ecfdf5', badge:'متاح ومطوّر ✓', ready:true },
+  { id:'islamic', title:'التربية الإسلامية', subtitle:'السور القصيرة المقررة، الأذكار والأدعية، والآداب الإسلامية بأسلوب صوتي وتلويني محبب.', icon:'🕌', color:'#0f766e', bg:'#f0fdfa', badge:'وحدة مستقبلية', ready:false },
+  { id:'civic', title:'التربية المدنية', subtitle:'بطاقات التحية، النظافة، المحيط والمدرسة، وقواعد السلوك الإيجابي.', icon:'🏛️', color:'#7c3aed', bg:'#faf5ff', badge:'وحدة مستقبلية', ready:false },
+  { id:'science', title:'التربية العلمية والتكنولوجية', subtitle:'الحواس الخمس، جسم الإنسان، النبات والحيوان مع تجارب مبسطة.', icon:'🔬', color:'#d97706', bg:'#fffbeb', badge:'وحدة مستقبلية', ready:false }
+];
+
+let weakMode = false;
+let stars = parseInt(localStorage.getItem('dz_unified_stars') || '0', 10);
+let audioCtx = null;
+
+function playTone(freq, dur = 0.12, type = 'sine') {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = type; osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.11, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+function playSuccess() { playTone(523.25, 0.11); setTimeout(() => playTone(659.25, 0.11), 95); setTimeout(() => playTone(783.99, 0.2), 190); }
+function playError() { playTone(230, 0.16, 'triangle'); setTimeout(() => playTone(185, 0.22, 'triangle'), 130); }
+function addStars(n = 1) { stars += n; localStorage.setItem('dz_unified_stars', String(stars)); document.getElementById('starCount').textContent = stars; }
+
+function speakArabic(text) {
+  playTone(450, 0.05);
+  if (!('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const utt = new SpeechSynthesisUtterance(text.replace(/ـ/g, ''));
+    const voices = window.speechSynthesis.getVoices();
+    const arVoice = voices.find(v => v.lang.startsWith('ar')) || null;
+    if (arVoice) utt.voice = arVoice;
+    utt.lang = arVoice ? arVoice.lang : 'ar-SA';
+    utt.rate = weakMode ? 0.68 : 0.88; utt.pitch = 1.05;
+    window.speechSynthesis.speak(utt);
+  } catch (e) {}
+}
+if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
+
+function toggleWeakMode() {
+  weakMode = !weakMode; document.body.classList.toggle('weak-mode', weakMode);
+  document.getElementById('weakModeBtn').classList.toggle('active', weakMode);
+  document.getElementById('weakModeLabel').textContent = weakMode ? 'مفعّل (تسهيل + نطق بطيء)' : 'مغلق';
+}
+
+function renderPortal() {
+  document.getElementById('portalSubjectsGrid').innerHTML = SUBJECTS_REGISTRY.map(s => `
+    <div class="subject-card ${s.ready ? 'ready' : 'upcoming'}" style="border-color:${s.ready ? s.color : '#cbd5e1'};">
+      <div>
+        <div class="subj-top">
+          <div class="subj-icon" style="background:${s.bg}; border:2px solid ${s.color};">${s.icon}</div>
+          <span class="subj-status" style="background:${s.bg}; color:${s.color}; border:1px solid ${s.color};">${s.badge}</span>
+        </div>
+        <h3 class="subj-title" style="color:${s.color};">${s.title}</h3>
+        <p class="subj-desc">${s.subtitle}</p>
+      </div>
+      <button class="subj-enter-btn" style="background:${s.ready ? s.color : '#94a3b8'};" onclick="enterSubject('${s.id}')">${s.ready ? `الدخول إلى ${s.title} ⬅️` : `قريباً ⏳`}</button>
+    </div>
+  `).join('');
+}
+
+function enterSubject(id) {
+  const subj = SUBJECTS_REGISTRY.find(x => x.id === id);
+  if (!subj) return;
+  if (!subj.ready) {
+    document.getElementById('modalIcon').textContent = subj.icon;
+    document.getElementById('modalTitle').textContent = subj.title;
+    document.getElementById('modalDesc').textContent = subj.subtitle;
+    document.getElementById('upcomingModal').classList.add('show');
+    return;
+  }
+  document.getElementById('portalView').style.display = 'none';
+  document.querySelectorAll('.module-root').forEach(m => m.classList.remove('active-module'));
+  document.getElementById('module-' + id).classList.add('active-module');
+  document.getElementById('goHomeBtn').style.display = 'inline-flex';
+  document.getElementById('globalHeaderTitle').textContent = `${subj.icon} ${subj.title} — السنة الأولى ابتدائي`;
+  if (id === 'arabic') arBackToGrid();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goHomePortal() {
+  document.querySelectorAll('.module-root').forEach(m => m.classList.remove('active-module'));
+  document.getElementById('portalView').style.display = 'block';
+  document.getElementById('goHomeBtn').style.display = 'none';
+  document.getElementById('globalHeaderTitle').textContent = '🎓 البوابة التعليمية الشاملة — السنة الأولى ابتدائي (الجزائر)';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function closeModal() { document.getElementById('upcomingModal').classList.remove('show'); }
+
+// ==================== 2. ARABIC APP-STYLE MODULE ====================
+const AR_LETTERS = [
+  { char:'م', name:'حرف الميم', unit:'u2', unitLabel:'المقطع 02: المدرسة (وحدة 1)', colorHex:'#2563eb', colorBg:'#eff6ff', colorName:'الأزرق السماوي', articulation:'يخرج من الشفتين بإطباقهما برفق مع خروج صوت رنان خفيف من الأنف.', foussa:'رأس الميم يجلس على السطر الرئيسي (فسحة واحدة). في آخر الكلمة ينزل ذيله فسحتين تحت السطر.', keyword:'مَدْرَسَة', emoji:'🏫', syllables:[{t:'مَدْ',s:'مَدْ'},{t:'رَ',s:'رَ'},{t:'سَةٌ',s:'سَتُنْ'}], positions:[{title:'أول الكلمة',form:'مـ',word:'مَدْرَسَة',pre:'',post:'دْرَسَة'},{title:'وسط الكلمة',form:'ـمـ',word:'أَحْمَد',pre:'أَحْـ',post:'ـد'},{title:'آخر متصل',form:'ـم',word:'قَلَم',pre:'قَلَـ',post:''},{title:'آخر منفصل',form:'م',word:'أَقْلَام',pre:'أَقْلَا',post:''}], confusables:['ل','ن','ع'], missingTask:{prompt:'قَـلَـ( ... )'}, buildTask:{parts:['مَا','ءٌ'],hint:'💧'}, startHint:{xRatio:0.52,yRatio:0.48} },
+  { char:'ب', name:'حرف الباء', unit:'u2', unitLabel:'المقطع 02: المدرسة (وحدة 1)', colorHex:'#dc2626', colorBg:'#fef2f2', colorName:'الأحمر القاني', articulation:'يخرج بانطباق الشفتين معاً ثم انفتاحهما، وله نقطة واحدة تحت الصحن.', foussa:'صحن الباء يرتفع فسحة واحدة فوق السطر الرئيسي، ويمتد على السطر تماماً ولا ينزل تحته.', keyword:'بَاب', emoji:'🚪', syllables:[{t:'بَا',s:'بَا'},{t:'بٌ',s:'بُنْ'}], positions:[{title:'أول الكلمة',form:'بـ',word:'بَيْت',pre:'',post:'يْت'},{title:'وسط الكلمة',form:'ـبـ',word:'سَبُّورَة',pre:'سَـ',post:'ـورَة'},{title:'آخر متصل',form:'ـب',word:'مَكْتَب',pre:'مَكْتَـ',post:''},{title:'آخر منفصل',form:'ب',word:'كِتَاب',pre:'كِتَا',post:''}], confusables:['ت','ن','ث'], missingTask:{prompt:'( ... )ـيْت'}, buildTask:{parts:['بَا','بٌ'],hint:'🚪'}, startHint:{xRatio:0.62,yRatio:0.44} },
+  { char:'ر', name:'حرف الراء', unit:'u2', unitLabel:'المقطع 02: المدرسة (وحدة 2)', colorHex:'#ea580c', colorBg:'#fff7ed', colorName:'البرتقالي المشرق', articulation:'يخرج من طرف اللسان مع اللثة العليا بلمسة خفيفة (دون تكرار زائد).', foussa:'يبدأ فسحة واحدة فوق السطر الرئيسي ثم ينزل منحنياً فسحتين تحت السطر.', keyword:'رَسْم', emoji:'🎨', syllables:[{t:'رَسْـ',s:'رَسْ'},{t:'ـمٌ',s:'مُنْ'}], positions:[{title:'أول الكلمة',form:'ر',word:'رَسْم',pre:'',post:'سْم'},{title:'وسط الكلمة',form:'ـر',word:'كُرْسِي',pre:'كُـ',post:'سِي'},{title:'آخر متصل',form:'ـر',word:'بَحْر',pre:'بَحْـ',post:''},{title:'آخر منفصل',form:'ر',word:'دَار',pre:'دَا',post:''}], confusables:['د','ز','و'], missingTask:{prompt:'دَا( ... )'}, buildTask:{parts:['رَ','سَـ','ـمَ'],hint:'🎨'}, startHint:{xRatio:0.56,yRatio:0.42} },
+  { char:'ل', name:'حرف اللام', unit:'u2', unitLabel:'المقطع 02: المدرسة (وحدة 2)', colorHex:'#16a34a', colorBg:'#f0fdf4', colorName:'الأخضر العشبي', articulation:'يخرج برفع طرف اللسان وحافته إلى سقف الفم خلف الأسنان العليا.', foussa:'عمود اللام طويل يصعد 3 فسح فوق السطر الرئيسي. في آخر الكلمة ينزل حوضه فسحة واحدة تحت السطر.', keyword:'لَوْحَة', emoji:'🟩', syllables:[{t:'لَوْ',s:'لَوْ'},{t:'حَةٌ',s:'حَتُنْ'}], positions:[{title:'أول الكلمة',form:'لـ',word:'لَوْحَة',pre:'',post:'وْحَة'},{title:'وسط الكلمة',form:'ـلـ',word:'قَلَم',pre:'قَـ',post:'ـم'},{title:'آخر متصل',form:'ـل',word:'حَبْل',pre:'حَبْـ',post:''},{title:'آخر منفصل',form:'ل',word:'جِبَال',pre:'جِبَا',post:''}], confusables:['م','ك','د'], missingTask:{prompt:'قَـ( ... )ـم'}, buildTask:{parts:['لَـ','ـيْـ','ـلٌ'],hint:'🌃'}, startHint:{xRatio:0.56,yRatio:0.24} },
+  { char:'ت', name:'حرف التاء', unit:'u2', unitLabel:'المقطع 02: المدرسة (وحدة 3)', colorHex:'#9333ea', colorBg:'#faf5ff', colorName:'البنفسجي', articulation:'يخرج من طرف اللسان مع أصول الأسنان العليا مع همس خفيف، وله نقطتان بالأعلى.', foussa:'صحن التاء يرتفع فسحة واحدة فوق السطر الرئيسي ويجلس على السطر، والنقطتان في الفسحة الثانية.', keyword:'تِلْمِيذ', emoji:'🎒', syllables:[{t:'تِلْـ',s:'تِلْ'},{t:'مِيـ',s:'مِي'},{t:'ـذٌ',s:'ذُنْ'}], positions:[{title:'أول الكلمة',form:'تـ',word:'تِلْمِيذ',pre:'',post:'لْمِيذ'},{title:'وسط الكلمة',form:'ـتـ',word:'دَفْتَر',pre:'دَفْـ',post:'ـر'},{title:'آخر متصل',form:'ـت',word:'بَيْت',pre:'بَيْـ',post:''},{title:'آخر منفصل',form:'ت',word:'بَنَات',pre:'بَنَا',post:''}], confusables:['ب','ث','ن'], missingTask:{prompt:'بَـيْـ( ... )'}, buildTask:{parts:['تُو','تٌ'],hint:'🫐'}, startHint:{xRatio:0.62,yRatio:0.44} },
+  { char:'د', name:'حرف الدال', unit:'u2', unitLabel:'المقطع 02: المدرسة (وحدة 3)', colorHex:'#92400e', colorBg:'#fefce8', colorName:'البني الدافئ', articulation:'يخرج من طرف اللسان مع أصول الأسنان العليا بقوة، ويجلس بثبات على السطر.', foussa:'يصعد فسحتين تقريباً فوق السطر الرئيسي ثم يجلس على السطر تماماً ولا ينزل تحته أبداً.', keyword:'دَفْتَر', emoji:'📓', syllables:[{t:'دَفْـ',s:'دَفْ'},{t:'تَـ',s:'تَ'},{t:'ـرٌ',s:'رُنْ'}], positions:[{title:'أول الكلمة',form:'د',word:'دَفْتَر',pre:'',post:'فْتَر'},{title:'وسط الكلمة',form:'ـد',word:'مَدْرَسَة',pre:'مَـ',post:'رَسَة'},{title:'آخر متصل',form:'ـد',word:'أَحْمَد',pre:'أَحْمَـ',post:''},{title:'آخر منفصل',form:'د',word:'وَرْد',pre:'وَرْ',post:''}], confusables:['ر','ذ','ل'], missingTask:{prompt:'( ... )ـفْـتَر'}, buildTask:{parts:['دَا','رٌ'],hint:'🏠'}, startHint:{xRatio:0.56,yRatio:0.35} },
+  { char:'ع', name:'حرف العين', unit:'u3', unitLabel:'المقطع 03: الحي والقرية (وحدة 1)', colorHex:'#0d9488', colorBg:'#f0fdfa', colorName:'الفيروزي', articulation:'صوت حلقي عميق يخرج من وسط الحلق (تشعر باهتزاز خفيف عند لمس الرقبة).', foussa:'في الأول والوسط يرتفع رأس العين فسحة فوق السطر. في الآخر ينزل بطنه فسحتين تحت السطر.', keyword:'عُصْفُور', emoji:'🐦', syllables:[{t:'عُصْـ',s:'عُصْ'},{t:'فُو',s:'فُو'},{t:'رٌ',s:'رُنْ'}], positions:[{title:'أول الكلمة',form:'عـ',word:'عَلَم',pre:'',post:'لَم'},{title:'وسط الكلمة',form:'ـعـ',word:'مَلْعَب',pre:'مَلْـ',post:'ـب'},{title:'آخر متصل',form:'ـع',word:'مَصْنَع',pre:'مَصْنَـ',post:''},{title:'آخر منفصل',form:'ع',word:'شَارِع',pre:'شَارِ',post:''}], confusables:['ح','هـ','غ'], missingTask:{prompt:'( ... )ـلَم'}, buildTask:{parts:['عَـ','ـلَـ','ـمٌ'],hint:'🇩🇿'}, startHint:{xRatio:0.56,yRatio:0.42} },
+  { char:'ه', name:'حرف الهاء', unit:'u3', unitLabel:'المقطع 03: الحي والقرية (وحدة 1)', colorHex:'#ca8a04', colorBg:'#fefce8', colorName:'الأصفر الذهبي', articulation:'يخرج من أقصى الحلق مع الصدر بمرور هواء دافئ ناعم كأننا ننفخ في المرآة.', foussa:'في الأول ترتفع القبة فسحتين فوق السطر وبداخلها حلقة. في الوسط لها عينان، وفي الآخر المتصل تصعد فسحتين.', keyword:'هِلَال', emoji:'🌙', syllables:[{t:'هِـ',s:'هِ'},{t:'لَا',s:'لَا'},{t:'لٌ',s:'لُنْ'}], positions:[{title:'أول الكلمة',form:'هـ',word:'هَدِيَّة',pre:'',post:'دِيَّة'},{title:'وسط الكلمة',form:'ـهـ',word:'نَهْر',pre:'نَـ',post:'ـر'},{title:'آخر متصل',form:'ـه',word:'وَجْه',pre:'وَجْـ',post:''},{title:'آخر منفصل',form:'ه',word:'مِيَاه',pre:'مِيَا',post:''}], confusables:['ع','م','ح'], missingTask:{prompt:'نَـ( ... )ـر'}, buildTask:{parts:['هِـ','ـلَا','لٌ'],hint:'🌙'}, startHint:{xRatio:0.55,yRatio:0.34} },
+  { char:'ج', name:'حرف الجيم', unit:'u3', unitLabel:'المقطع 03: الحي والقرية (وحدة 2)', colorHex:'#db2777', colorBg:'#fdf2f8', colorName:'الوردي الزاهي', articulation:'يخرج من وسط اللسان مع سقف الحنك الأعلى بقوة، ونقطة الجيم تسكن في بطنها.', foussa:'في أول ووسط الكلمة يجلس الحاجب على السطر. في الآخر ينزل بطن الجيم فسحتين تحت السطر.', keyword:'جَمَل', emoji:'🐪', syllables:[{t:'جَـ',s:'جَ'},{t:'مَـ',s:'مَ'},{t:'ـلٌ',s:'لُنْ'}], positions:[{title:'أول الكلمة',form:'جـ',word:'جَبَل',pre:'',post:'بَل'},{title:'وسط الكلمة',form:'ـجـ',word:'شَجَرَة',pre:'شَـ',post:'ـرَة'},{title:'آخر متصل',form:'ـج',word:'ثَلْج',pre:'ثَلْـ',post:''},{title:'آخر منفصل',form:'ج',word:'دَرَج',pre:'دَرَ',post:''}], confusables:['ح','خ','ع'], missingTask:{prompt:'( ... )ـمَل'}, buildTask:{parts:['جَـ','ـبَـ','ـلٌ'],hint:'⛰️'}, startHint:{xRatio:0.58,yRatio:0.44} },
+  { char:'ح', name:'حرف الحاء', unit:'u3', unitLabel:'المقطع 03: الحي والقرية (وحدة 2)', colorHex:'#1d4ed8', colorBg:'#eff6ff', colorName:'الأزرق النيلي', articulation:'صوت حلقي ناعم بهواء دافئ صافي (كأنك تدفئ يديك في البرد)، بدون أي نقطة!', foussa:'مطابق لمقياس الجيم: في الأول والوسط يرتفع فسحة على السطر، وفي الآخر ينزل بطنه فسحتين تحت السطر.', keyword:'حَلِيب', emoji:'🥛', syllables:[{t:'حَـ',s:'حَ'},{t:'لِيـ',s:'لِي'},{t:'ـبٌ',s:'بُنْ'}], positions:[{title:'أول الكلمة',form:'حـ',word:'حَقْل',pre:'',post:'قْل'},{title:'وسط الكلمة',form:'ـحـ',word:'سَحَاب',pre:'سَـ',post:'ـاب'},{title:'آخر متصل',form:'ـح',word:'مِلْح',pre:'مِلْـ',post:''},{title:'آخر منفصل',form:'ح',word:'فَلَّاح',pre:'فَلَّا',post:''}], confusables:['ج','ع','ه'], missingTask:{prompt:'مِـلْـ( ... )'}, buildTask:{parts:['بَـ','ـحْـ','ـرٌ'],hint:'🌊'}, startHint:{xRatio:0.58,yRatio:0.44} },
+  { char:'س', name:'حرف السين', unit:'u3', unitLabel:'المقطع 03: الحي والقرية (وحدة 3)', colorHex:'#059669', colorBg:'#ecfdf5', colorName:'الأخضر الزمردي', articulation:'صوت صفير ناعم ورقيق يخرج من طرف اللسان قرب الأسنان السفلى، بدون نقاط.', foussa:'الأسنان الثلاث ترتفع فسحة واحدة فوق السطر الرئيسي، وفي الآخر ينزل حوضه فسحتين تحت السطر.', keyword:'سَمَكَة', emoji:'🐟', syllables:[{t:'سَـ',s:'سَ'},{t:'مَـ',s:'مَ'},{t:'كَةٌ',s:'كَتُنْ'}], positions:[{title:'أول الكلمة',form:'سـ',word:'سَاحَة',pre:'',post:'احَة'},{title:'وسط الكلمة',form:'ـسـ',word:'مَسْجِد',pre:'مَـ',post:'ـجِد'},{title:'آخر متصل',form:'ـس',word:'شَمْس',pre:'شَمْـ',post:''},{title:'آخر منفصل',form:'س',word:'جَرَس',pre:'جَرَ',post:''}], confusables:['ش','ص','ث'], missingTask:{prompt:'جَـرَ( ... )'}, buildTask:{parts:['سَـ','ـمَـ','ـكٌ'],hint:'🐟'}, startHint:{xRatio:0.62,yRatio:0.44} },
+  { char:'ش', name:'حرف الشين', unit:'u3', unitLabel:'المقطع 03: الحي والقرية (وحدة 3)', colorHex:'#e11d48', colorBg:'#fff1f2', colorName:'القرمزي', articulation:'ينتشر الهواء في الفم من وسط اللسان (صوت: شش)، وله 3 نقاط فوق أسنانه.', foussa:'مثل السين: الأسنان ترتفع فسحة فوق السطر، والحوض في الآخر ينزل فسحتين تحته، والنقاط في الفسحة الثانية.', keyword:'شَجَرَة', emoji:'🌳', syllables:[{t:'شَـ',s:'شَ'},{t:'جَـ',s:'جَ'},{t:'رَةٌ',s:'رَتُنْ'}], positions:[{title:'أول الكلمة',form:'شـ',word:'شَمْس',pre:'',post:'مْس'},{title:'وسط الكلمة',form:'ـشـ',word:'عُشْب',pre:'عُـ',post:'ـب'},{title:'آخر متصل',form:'ـش',word:'رِيش',pre:'رِيـ',post:''},{title:'آخر منفصل',form:'ش',word:'فَرَاش',pre:'فَرَا',post:''}], confusables:['س','ج','ت'], missingTask:{prompt:'( ... )ـمْس'}, buildTask:{parts:['رِيـ','ـشٌ'],hint:'🪶'}, startHint:{xRatio:0.62,yRatio:0.44} }
+];
+
+const AR_GESTURES = {
+  fatha: { title:'✋ إشارة الفتحة (صوت قصير للأعلى)', desc:'افتح فمك برفق وارفع كفك مفتوحة فوق رأسك إشارةً إلى خط الفتحة بالأعلى.' },
+  damma: { title:'👌 إشارة الضمة (صوت قصير مضموم)', desc:'ضم شفتيك للأمام وشكّل بأصابعك دائرة صغيرة أمام فمك.' },
+  kasra: { title:'👇 إشارة الكسرة (صوت قصير للأسفل)', desc:'ابتسم قليلاً واخفض سبابتك للأسفل تحت ذقنك إشارةً إلى الكسرة.' },
+  sukoon: { title:'✊ إشارة السكون (وقفة لتصحيح المخرج)', desc:'أغلق قبضة يدك بثبات أمامك، وانطق الحرف مع همزة الوصل قبله.' },
+  madd_a: { title:'🙌 إشارة مد الألف (صوت طويل للأعلى)', desc:'افتح فمك ومد ذراعك عالياً نحو السماء بحركة متصلة وطويلة.' },
+  madd_w: { title:'🔄 إشارة مد الواو (صوت طويل للأمام)', desc:'ضم شفتيك ومد يدك المضمومة للأمام بدائرة واسعة ومستمرة.' },
+  madd_y: { title:'⬇️ إشارة مد الياء (صوت طويل للأسفل)', desc:'ابتسم ومد يدك للأسفل والأمام بخط طويل ومستمر.' },
+  tanween_f: { title:'🔔⬆️ إشارة تنوين الفتح (ـًا = فتحتان + نون)', desc:'ارفع يدك فوق رأسك مرتين مع فتح الفم ونطق رنين نون ساكنة (ـنْ).' },
+  tanween_d: { title:'🔔👌 إشارة تنوين الضم (ـٌ = ضمتان + نون)', desc:'شكّل دائرتين صغيرتين بأصابعك أمام فمك مع رنين نون ساكنة (ـنْ).' },
+  tanween_k: { title:'🔔⬇️ إشارة تنوين الكسر (ـٍ = كسرتان + نون)', desc:'أشر بيدك للأسفل مرتين سريعتين مع رنين نون ساكنة (ـنْ).' }
+};
+
+let arUnitFilter = 'all', arLetterIdx = 0, arStateKey = 'fatha', arGame = 'phonemic', arPrintMode = 'single';
+let arWritingGuideText = 'م', arPenColor = '#2563eb', arIsEraser = false, arShowGuide = true, arIsDrawing = false, arStrokes = [], arCurrStroke = [];
+let arDndMode = 'positions';
+
+function arShowSection(sec, btn) {
+  const root = document.getElementById('module-arabic');
+  root.querySelectorAll('.app-nav-pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  root.querySelectorAll('#ar-sec-home, #ar-sec-games, #ar-sec-routine, #ar-sec-print').forEach(p => p.classList.remove('active'));
+  document.getElementById('ar-sec-' + sec).classList.add('active');
+  if (sec === 'print') arRenderPrintableArea();
+}
+
+function arFilterUnit(unit, btn) {
+  arUnitFilter = unit;
+  document.querySelectorAll('#arLettersGridView .filter-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  arRenderHomeGrid();
+}
+
+function arRenderHomeGrid() {
+  const grid = document.getElementById('arLettersHomeGrid');
+  grid.innerHTML = '';
+  AR_LETTERS.forEach((d, idx) => {
+    if (arUnitFilter !== 'all' && d.unit !== arUnitFilter) return;
+    const card = document.createElement('div');
+    card.className = 'letter-tile-card';
+    card.style.borderColor = d.colorHex;
+    card.innerHTML = `
+      <div class="tile-top-strip" style="background:${d.colorHex};"></div>
+      <span class="tile-unit-pill" style="background:${d.colorBg}; color:${d.colorHex};">${d.unit==='u2'?'المقطع 02: المدرسة':'المقطع 03: الحي والقرية'}</span>
+      <div class="tile-big-char" style="color:${d.colorHex};">${d.char==='ه'?'هـ':d.char}</div>
+      <div class="tile-name">${d.name}</div>
+      <div class="tile-keyword">${d.emoji} ${d.keyword}</div>
+    `;
+    card.onclick = () => arOpenLetterPage(idx);
+    grid.appendChild(card);
+  });
+}
+
+function arOpenLetterPage(idx) {
+  arLetterIdx = idx;
+  const d = AR_LETTERS[idx];
+  document.documentElement.style.setProperty('--letter-color', d.colorHex);
+  document.documentElement.style.setProperty('--letter-bg', d.colorBg);
+  arPenColor = d.colorHex;
+  const sugDot = document.getElementById('arSuggestedPenDot');
+  if (sugDot) {
+    sugDot.style.background = d.colorHex;
+    document.querySelectorAll('#module-arabic .color-dot').forEach(x => x.classList.remove('active'));
+    sugDot.classList.add('active'); arIsEraser = false;
+  }
+
+  document.getElementById('arLettersGridView').style.display = 'none';
+  document.getElementById('arSingleLetterView').style.display = 'block';
+  document.getElementById('arTopCharBadge').textContent = d.char === 'ه' ? 'هـ' : d.char;
+  document.getElementById('arTopNameText').textContent = d.name;
+  document.getElementById('arLetterPrintHeading').textContent = `طباعة بطاقة ${d.name} (صفحتان A4)`;
+
+  arRenderStudio();
+  arBuildWritingStatesBar();
+  arStrokes = [];
+  arSwitchLetterTab('states', document.querySelectorAll('.l-tab-btn')[0]);
+  speakArabic(d.name);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function arBackToGrid() {
+  document.getElementById('arSingleLetterView').style.display = 'none';
+  document.getElementById('arLettersGridView').style.display = 'block';
+}
+
+function arSwitchLetterTab(tabId, btn) {
+  document.querySelectorAll('.l-tab-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('.letter-tab-body').forEach(b => b.classList.remove('active'));
+  document.getElementById('ar-ltab-' + tabId).classList.add('active');
+  if (tabId === 'write') setTimeout(() => arResizeFoussaCanvas(), 40);
+  if (tabId === 'drag') arRenderDndActivity();
+}
+
+function arHighlightWord(word, targetChar) {
+  return word.split('').map(ch => ch === targetChar ? `<span class="hl">${ch}</span>` : ch).join('');
+}
+
+function arRenderStudio() {
+  const d = AR_LETTERS[arLetterIdx];
+  document.getElementById('arStudioUnitBadge').textContent = d.unitLabel;
+  document.getElementById('arGiantChar').textContent = d.char === 'ه' ? 'هـ' : d.char;
+  document.getElementById('arColorSuggestText').textContent = `🖍️ لون التثبيت: ${d.colorName}`;
+  document.getElementById('arArticulationText').textContent = d.articulation;
+  document.getElementById('arKeywordEmoji').textContent = d.emoji;
+  document.getElementById('arKeywordWord').innerHTML = arHighlightWord(d.keyword, d.char);
+
+  const sylRow = document.getElementById('arSyllablesRow'); sylRow.innerHTML = '';
+  d.syllables.forEach((syl, i) => {
+    const chip = document.createElement('button'); chip.className = `syllable-chip syl-${i%4}`; chip.textContent = syl.t;
+    chip.onclick = () => speakArabic(syl.s); sylRow.appendChild(chip);
+  });
+
+  const ch = d.char;
+  const states = {
+    short: [{key:'fatha',text:`${ch}َ`,label:'فتحة',say:`${ch}َ`},{key:'damma',text:`${ch}ُ`,label:'ضمة',say:`${ch}ُ`},{key:'kasra',text:`${ch}ِ`,label:'كسرة',say:`${ch}ِ`},{key:'sukoon',text:`أَ${ch}ْ`,label:'سكون',say:`أَ${ch}ْ`}],
+    long: [{key:'madd_a',text:`${ch}َا`,label:'مد أ',say:`${ch}َا`},{key:'madd_w',text:`${ch}ُو`,label:'مد و',say:`${ch}ُو`},{key:'madd_y',text:`${ch}ِي`,label:'مد ي',say:`${ch}ِي`}],
+    tanween: [{key:'tanween_f',text:`${ch}ًا`,label:'تنوين فتح',say:`${ch}َنْ`},{key:'tanween_d',text:`${ch}ٌ`,label:'تنوين ضم',say:`${ch}ُنْ`},{key:'tanween_k',text:`${ch}ٍ`,label:'تنوين كسر',say:`${ch}ِنْ`}]
+  };
+  arRenderStateGroup('arShortStatesGrid', states.short);
+  arRenderStateGroup('arLongStatesGrid', states.long);
+  arRenderStateGroup('arTanweenStatesGrid', states.tanween);
+  arSelectState(arStateKey, false);
+
+  const posGrid = document.getElementById('arPositionsGrid'); posGrid.innerHTML = '';
+  d.positions.forEach(p => {
+    const card = document.createElement('div'); card.className = 'pos-card';
+    card.innerHTML = `<div class="pos-title">${p.title}</div><div class="pos-form">${p.form}</div><div class="pos-example">${arHighlightWord(p.word, d.char)}</div>`;
+    card.onclick = () => speakArabic(p.word); posGrid.appendChild(card);
+  });
+}
+
+function arRenderStateGroup(id, items) {
+  const el = document.getElementById(id); el.innerHTML = '';
+  items.forEach(st => {
+    const tile = document.createElement('div');
+    tile.className = 'state-tile' + (st.key === arStateKey ? ' active' : ''); tile.dataset.key = st.key;
+    tile.innerHTML = `<span class="state-char">${st.text}</span><span class="state-label">${st.label}</span>`;
+    tile.onclick = () => arSelectState(st.key, true, st.say); el.appendChild(tile);
+  });
+}
+
+function arSelectState(key, shouldSpeak = true, spoken = '') {
+  arStateKey = key;
+  document.querySelectorAll('#ar-ltab-states .state-tile').forEach(t => t.classList.toggle('active', t.dataset.key === key));
+  const g = AR_GESTURES[key] || AR_GESTURES.fatha;
+  document.getElementById('arGestureTitle').textContent = g.title;
+  document.getElementById('arGestureDesc').textContent = g.desc;
+  document.getElementById('arGestureSvgWrap').innerHTML = arRenderGestureSVG(key);
+  if (shouldSpeak && spoken) speakArabic(spoken);
+}
+function arSpeakCurrentLetter() { const d = AR_LETTERS[arLetterIdx]; speakArabic(`${d.name}، ${d.char}َ، ${d.keyword}`); }
+function arSpeakKeyword() { speakArabic(AR_LETTERS[arLetterIdx].keyword); }
+
+function arRenderGestureSVG(key) {
+  const face = `<circle cx="50" cy="48" r="24" fill="#fde68a" stroke="#d97706" stroke-width="2.5"/><circle cx="42" cy="43" r="2.5" fill="#1e293b"/><circle cx="58" cy="43" r="2.5" fill="#1e293b"/>`;
+  if (key==='fatha') return `<svg viewBox="0 0 100 100" width="90" height="90">${face}<ellipse cx="50" cy="59" rx="5.5" ry="6" fill="#e11d48"/><path d="M50 20 L50 5 M42 12 L50 5 L58 12" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M36 16 L64 10" stroke="#e11d48" stroke-width="4.5" stroke-linecap="round"/></svg>`;
+  if (key==='damma') return `<svg viewBox="0 0 100 100" width="90" height="90">${face}<circle cx="50" cy="59" r="4.5" fill="#e11d48"/><circle cx="80" cy="54" r="10" fill="none" stroke="#1d4ed8" stroke-width="4"/></svg>`;
+  if (key==='kasra') return `<svg viewBox="0 0 100 100" width="90" height="90">${face}<path d="M42 58 Q50 64 58 58" stroke="#e11d48" stroke-width="3.5" fill="none"/><path d="M50 76 L50 93 M42 86 L50 93 L58 86" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" fill="none"/></svg>`;
+  if (key==='sukoon') return `<svg viewBox="0 0 100 100" width="90" height="90">${face}<line x1="44" y1="59" x2="56" y2="59" stroke="#1e293b" stroke-width="3"/><circle cx="80" cy="50" r="12" fill="#e11d48"/><circle cx="80" cy="50" r="6" fill="#fff"/></svg>`;
+  if (key==='madd_a') return `<svg viewBox="0 0 100 100" width="90" height="90">${face}<ellipse cx="50" cy="59" rx="6" ry="7.5" fill="#e11d48"/><path d="M24 30 L24 6 M76 30 L76 6" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/></svg>`;
+  if (key==='madd_w') return `<svg viewBox="0 0 100 100" width="90" height="90">${face}<circle cx="50" cy="59" r="5" fill="#e11d48"/><circle cx="82" cy="52" r="9" fill="none" stroke="#1d4ed8" stroke-width="3.5" stroke-dasharray="4 2"/></svg>`;
+  if (key==='madd_y') return `<svg viewBox="0 0 100 100" width="90" height="90">${face}<path d="M40 58 Q50 66 60 58" stroke="#e11d48" stroke-width="3.5" fill="none"/><path d="M50 75 L50 95" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/></svg>`;
+  return `<svg viewBox="0 0 100 100" width="90" height="90">${face}<circle cx="50" cy="59" r="4.5" fill="#e11d48"/><text x="80" y="65" text-anchor="middle" font-size="16" font-weight="bold" fill="#7c3aed">ـنْ</text></svg>`;
+}
+
+// ==================== WRITING BOARD WITH ALL 14 STATES ====================
+function arBuildWritingStatesBar() {
+  const d = AR_LETTERS[arLetterIdx], ch = d.char;
+  const groups = [
+    { lbl:'المواضع:', items:[{t:d.positions[3].form, s:d.name},{t:d.positions[0].form, s:ch},{t:d.positions[1].form, s:ch},{t:d.positions[2].form, s:ch}] },
+    { lbl:'الحركات:', items:[{t:`${ch}َ`,s:`${ch}َ`},{t:`${ch}ُ`,s:`${ch}ُ`},{t:`${ch}ِ`,s:`${ch}ِ`},{t:`أَ${ch}ْ`,s:`أَ${ch}ْ`}] },
+    { lbl:'المدود:', items:[{t:`${ch}َا`,s:`${ch}َا`},{t:`${ch}ُو`,s:`${ch}ُو`},{t:`${ch}ِي`,s:`${ch}ِي`}] },
+    { lbl:'التنوين:', items:[{t:`${ch}ًا`,s:`${ch}َنْ`},{t:`${ch}ٌ`,s:`${ch}ُنْ`},{t:`${ch}ٍ`,s:`${ch}ِنْ`}] }
+  ];
+  arWritingGuideText = d.positions[3].form;
+  document.getElementById('arFoussaGuideText').textContent = '📏 مقياس الفسح: ' + d.foussa;
+
+  const bar = document.getElementById('arWritingStatesBar');
+  bar.innerHTML = groups.map((g, gi) => `
+    <div class="w-group-row">
+      <span class="w-group-lbl">${g.lbl}</span>
+      ${g.items.map((it, ii) => `
+        <button class="w-state-btn ${gi===0&&ii===0?'active':''}" onclick="arSelectWritingGuide('${it.t}', '${it.s}', this)">${it.t}</button>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+function arSelectWritingGuide(txt, sayStr, btn) {
+  arWritingGuideText = txt;
+  document.querySelectorAll('#arWritingStatesBar .w-state-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  arStrokes = [];
+  arRedrawFoussaCanvas();
+  speakArabic(sayStr);
+}
+
+function arInitFoussaCanvas() {
+  const canvas = document.getElementById('arFoussaCanvas');
+  const getPos = e => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  canvas.addEventListener('pointerdown', e => {
+    canvas.setPointerCapture(e.pointerId); arIsDrawing = true;
+    arCurrStroke = { color: arIsEraser ? '#ffffff' : arPenColor, width: arIsEraser ? 26 : 11, points: [getPos(e)] };
+    arStrokes.push(arCurrStroke); arRedrawFoussaCanvas();
+  });
+  canvas.addEventListener('pointermove', e => { if (!arIsDrawing) return; arCurrStroke.points.push(getPos(e)); arRedrawFoussaCanvas(); });
+  const end = () => { arIsDrawing = false; };
+  canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+  window.addEventListener('resize', () => {
+    if (document.getElementById('ar-ltab-write').classList.contains('active')) arResizeFoussaCanvas();
+  });
+}
+
+function arResizeFoussaCanvas() {
+  const canvas = document.getElementById('arFoussaCanvas'), wrap = canvas.parentElement, dpr = window.devicePixelRatio || 1;
+  if (!wrap.clientWidth || !wrap.clientHeight) return;
+  canvas.width = wrap.clientWidth * dpr; canvas.height = wrap.clientHeight * dpr;
+  canvas.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0); arRedrawFoussaCanvas();
+}
+
+function arRedrawFoussaCanvas() {
+  const canvas = document.getElementById('arFoussaCanvas'), ctx = canvas.getContext('2d'), w = canvas.clientWidth, h = canvas.clientHeight;
+  if (!w || !h) return;
+  ctx.clearRect(0, 0, w, h);
+  const step = Math.round(h / 7), baselineY = step * 4;
+  for (let i = 1; i <= 6; i++) {
+    const y = step * i; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y);
+    if (i === 4) { ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 2.6; ctx.setLineDash([]); }
+    else { ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.2; ctx.setLineDash([6, 4]); }
+    ctx.stroke();
+  }
+  ctx.setLineDash([]); ctx.beginPath(); ctx.moveTo(w - 34, 0); ctx.lineTo(w - 34, h); ctx.strokeStyle = '#fca5a5'; ctx.lineWidth = 2; ctx.stroke();
+
+  if (arShowGuide) {
+    const d = AR_LETTERS[arLetterIdx];
+    ctx.save(); ctx.fillStyle = 'rgba(148, 163, 184, 0.28)';
+    ctx.font = `900 ${Math.round(step * 2.9)}px 'Segoe UI', Tahoma, Arial, sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(arWritingGuideText, w * 0.5, baselineY);
+    ctx.beginPath(); ctx.arc(w * d.startHint.xRatio, h * d.startHint.yRatio, 7, 0, Math.PI * 2);
+    ctx.fillStyle = '#e11d48'; ctx.fill(); ctx.restore();
+  }
+  arStrokes.forEach(st => {
+    if (!st.points.length) return;
+    ctx.save(); ctx.strokeStyle = st.color; ctx.lineWidth = st.width; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(st.points[0].x, st.points[0].y);
+    for (let i = 1; i < st.points.length; i++) ctx.lineTo(st.points[i].x, st.points[i].y);
+    if (st.points.length === 1) ctx.lineTo(st.points[0].x + 0.1, st.points[0].y + 0.1);
+    ctx.stroke(); ctx.restore();
+  });
+}
+
+function arSetPenColor(c, dot) { arPenColor = c; arIsEraser = false; document.getElementById('arEraserBtn').classList.remove('active'); document.querySelectorAll('#ar-ltab-write .color-dot').forEach(d => d.classList.remove('active')); dot.classList.add('active'); }
+function arToggleEraser() { arIsEraser = !arIsEraser; document.getElementById('arEraserBtn').classList.toggle('active', arIsEraser); }
+function arToggleGuide() { arShowGuide = !arShowGuide; document.getElementById('arGuideToggleBtn').classList.toggle('active', arShowGuide); arRedrawFoussaCanvas(); }
+function arClearFoussaCanvas() { arStrokes = []; arRedrawFoussaCanvas(); }
+function arRewardWriting() { addStars(1); playSuccess(); const s = document.getElementById('arWritingStamp'); s.style.display = 'block'; setTimeout(() => { s.style.display = 'none'; }, 2000); }
+
+// ==================== TOUCH + MOUSE DRAG & DROP TRAINING ====================
+let dndSelectedTile = null;
+function arSwitchDndMode(mode, btn) {
+  arDndMode = mode;
+  document.querySelectorAll('.dnd-pill').forEach(p => p.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  arRenderDndActivity();
+}
+
+function arRenderDndActivity() {
+  const d = AR_LETTERS[arLetterIdx], ch = d.char, stage = document.getElementById('arDndStage');
+  dndSelectedTile = null;
+
+  if (arDndMode === 'positions') {
+    // Drag the 4 letter forms into the 4 incomplete word blanks!
+    const bankItems = d.positions.map((p, i) => ({ val: p.form, label: p.form, id: 'f' + i })).sort(() => Math.random() - 0.5);
+    stage.innerHTML = `
+      <div style="text-align:center;">
+        <h4 style="margin:0 0 4px; color:#4c1d95;">🧩 اسحب شكل الحرف المناسب إلى مكانه الفارغ في الكلمة (أو انقر على الشكل ثم المربع):</h4>
+        <div class="dnd-bank" id="dndBank">
+          ${bankItems.map(it => `<div class="drag-tile" data-val="${it.val}" data-id="${it.id}">${it.label}</div>`).join('')}
+        </div>
+        <div class="dnd-targets-grid">
+          ${d.positions.map(p => `
+            <div class="dnd-target-card">
+              <div class="dnd-pos-lbl">${p.title}</div>
+              <div class="dnd-word-row">
+                ${p.pre ? `<span>${p.pre}</span>` : ''}
+                <span class="drop-zone" data-accept="${p.form}" data-word="${p.word}">؟</span>
+                ${p.post ? `<span>${p.post}</span>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="feedback-banner" id="dndFb"></div>
+        <button class="tool-btn" style="margin-top:12px;" onclick="arRenderDndActivity()">🔄 إعادة التدريب</button>
+      </div>`;
+  } else if (arDndMode === 'train') {
+    // Drag 3 words into Start / Middle / End train cars
+    const words = [
+      { word: d.positions[0].word, pos: 'start', lbl: '🚂 أول الكلمة' },
+      { word: d.positions[1].word, pos: 'mid', lbl: '🚃 وسط الكلمة' },
+      { word: d.positions[2].word, pos: 'end', lbl: '🚋 آخر الكلمة' }
+    ];
+    const bank = [...words].sort(() => Math.random() - 0.5);
+    stage.innerHTML = `
+      <div style="text-align:center;">
+        <h4 style="margin:0 0 4px; color:#4c1d95;">🚂 اسحب كل كلمة إلى عربة القطار المناسبة لموضع حرف (${ch==='ه'?'هـ':ch}):</h4>
+        <div class="dnd-bank" id="dndBank">
+          ${bank.map((w, i) => `<div class="drag-tile" style="font-size:1.4rem;" data-val="${w.pos}" data-word="${w.word}" data-id="w${i}">${w.word}</div>`).join('')}
+        </div>
+        <div class="dnd-targets-grid">
+          ${words.map(w => `
+            <div class="dnd-target-card" style="background:#f8fafc;">
+              <strong style="color:#4c1d95;">${w.lbl}</strong>
+              <div class="drop-zone" style="width:100%; height:56px;" data-accept="${w.pos}" data-word="${w.word}">اسحب هنا</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="feedback-banner" id="dndFb"></div>
+        <button class="tool-btn" style="margin-top:12px;" onclick="arRenderDndActivity()">🔄 إعادة التدريب</button>
+      </div>`;
+  } else {
+    // Drag heard syllable (Haraka / Madd / Tanween) to matching Audio Box!
+    const targets = [
+      { syl: `${ch}َ`, say: `${ch}َ`, hint: 'فتحة قصيرة' },
+      { syl: `${ch}َا`, say: `${ch}َا`, hint: 'مد طويل بالألف' },
+      { syl: `${ch}ُو`, say: `${ch}ُو`, hint: 'مد طويل بالواو' },
+      { syl: `${ch}ٌ`, say: `${ch}ُنْ`, hint: 'تنوين الضم' }
+    ];
+    const bank = [...targets].sort(() => Math.random() - 0.5);
+    stage.innerHTML = `
+      <div style="text-align:center;">
+        <h4 style="margin:0 0 4px; color:#4c1d95;">👂 اضغط 🔊 للاستماع، ثم اسحب المقطع المطابق إلى المربع:</h4>
+        <div class="dnd-bank" id="dndBank">
+          ${bank.map((t, i) => `<div class="drag-tile" data-val="${t.syl}" data-id="s${i}">${t.syl}</div>`).join('')}
+        </div>
+        <div class="dnd-targets-grid" style="grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));">
+          ${targets.map(t => `
+            <div class="dnd-target-card">
+              <button class="speak-btn" style="padding:6px 12px; font-size:0.84rem;" onclick="speakArabic('${t.say}')">🔊 استمع</button>
+              <span style="font-size:0.76rem; color:var(--muted); font-weight:800;">(${t.hint})</span>
+              <div class="drop-zone" data-accept="${t.syl}" data-word="${t.say}">؟</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="feedback-banner" id="dndFb"></div>
+        <button class="tool-btn" style="margin-top:12px;" onclick="arRenderDndActivity()">🔄 إعادة التدريب</button>
+      </div>`;
+  }
+
+  arAttachPointerDragDrop();
+}
+
+function arAttachPointerDragDrop() {
+  const tiles = document.querySelectorAll('#arDndStage .drag-tile');
+  const zones = document.querySelectorAll('#arDndStage .drop-zone');
+
+  const tryPlace = (tile, zone) => {
+    if (!tile || !zone || zone.classList.contains('filled') || tile.classList.contains('used')) return;
+    if (zone.dataset.accept === tile.dataset.val) {
+      zone.textContent = tile.textContent;
+      zone.classList.add('filled');
+      tile.classList.add('used');
+      tile.classList.remove('selected-tap');
+      dndSelectedTile = null;
+      playSuccess();
+      if (zone.dataset.word) speakArabic(zone.dataset.word);
+
+      // Check completion
+      const allDone = Array.from(zones).every(z => z.classList.contains('filled'));
+      if (allDone) {
+        const fb = document.getElementById('dndFb');
+        fb.className = 'feedback-banner ok';
+        fb.textContent = '🎉 عمل ممتاز! أتممت التدريب بالكامل بنجاح (+2 نجمة)';
+        addStars(2);
+      }
+    } else {
+      zone.classList.add('shake');
+      playError();
+      setTimeout(() => zone.classList.remove('shake'), 380);
+    }
+  };
+
+  // Tap zone fallback when a tile is tap-selected
+  zones.forEach(z => {
+    z.onclick = () => { if (dndSelectedTile) tryPlace(dndSelectedTile, z); };
+  });
+
+  // Pointer Drag + Tap-to-Select
+  tiles.forEach(tile => {
+    let ghost = null, startX = 0, startY = 0, moved = false;
+
+    tile.addEventListener('pointerdown', e => {
+      if (tile.classList.contains('used')) return;
+      e.preventDefault();
+      tile.setPointerCapture(e.pointerId);
+      startX = e.clientX; startY = e.clientY; moved = false;
+
+      const onMove = ev => {
+        if (!moved && (Math.abs(ev.clientX - startX) > 7 || Math.abs(ev.clientY - startY) > 7)) {
+          moved = true;
+          ghost = tile.cloneNode(true);
+          ghost.style.position = 'fixed';
+          ghost.style.zIndex = '9999';
+          ghost.style.pointerEvents = 'none';
+          ghost.style.opacity = '0.92';
+          ghost.style.transform = 'translate(-50%, -50%) scale(1.1)';
+          ghost.style.margin = '0';
+          document.body.appendChild(ghost);
+        }
+        if (moved && ghost) {
+          ghost.style.left = ev.clientX + 'px';
+          ghost.style.top = ev.clientY + 'px';
+          zones.forEach(z => z.classList.remove('hover-over'));
+          const els = document.elementsFromPoint(ev.clientX, ev.clientY);
+          const dz = els.find(el => el.classList && el.classList.contains('drop-zone') && !el.classList.contains('filled'));
+          if (dz) dz.classList.add('hover-over');
+        }
+      };
+
+      const onUp = ev => {
+        tile.removeEventListener('pointermove', onMove);
+        tile.removeEventListener('pointerup', onUp);
+        tile.removeEventListener('pointercancel', onUp);
+        zones.forEach(z => z.classList.remove('hover-over'));
+        if (ghost) { ghost.remove(); ghost = null; }
+
+        if (moved) {
+          const els = document.elementsFromPoint(ev.clientX, ev.clientY);
+          const dz = els.find(el => el.classList && el.classList.contains('drop-zone') && !el.classList.contains('filled'));
+          if (dz) tryPlace(tile, dz);
+        } else {
+          // Tap select toggle
+          tiles.forEach(t => t.classList.remove('selected-tap'));
+          if (dndSelectedTile === tile) dndSelectedTile = null;
+          else { dndSelectedTile = tile; tile.classList.add('selected-tap'); playTone(520, 0.05); }
+        }
+      };
+
+      tile.addEventListener('pointermove', onMove);
+      tile.addEventListener('pointerup', onUp);
+      tile.addEventListener('pointercancel', onUp);
+    });
+  });
+}
+
+function arPrintCurrentLetterPDF() {
+  arPrintMode = 'single';
+  arRenderPrintableArea();
+  arShowSection('print', document.querySelectorAll('#module-arabic .app-nav-pill')[3]);
+  setTimeout(() => window.print(), 250);
+}
+
+// ==================== GLOBAL ARABIC GAMES, ROUTINE & WORKBOOK ====================
+function arSwitchGame(id, btn) { arGame = id; document.querySelectorAll('#ar-sec-games .game-card-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); arRenderGame(); }
+function arRenderGame() {
+  if (arGame === 'phonemic') arRenderPhonemicGame();
+  else if (arGame === 'syllable') arRenderSyllableGame();
+  else if (arGame === 'confusable') arRenderConfusableGame();
+  else arRenderDictationGame();
+}
+
+const AR_PHONEMIC = [{char:'م',word:'مَدْرَسَة',emoji:'🏫',ans:0},{char:'د',word:'مَدْرَسَة',emoji:'🏫',ans:1},{char:'م',word:'قَلَم',emoji:'✏️',ans:2},{char:'ب',word:'بَاب',emoji:'🚪',ans:0},{char:'س',word:'جَرَس',emoji:'🔔',ans:2},{char:'ج',word:'شَجَرَة',emoji:'🌳',ans:1}];
+let arPhIdx = 0;
+function arRenderPhonemicGame() {
+  const q = AR_PHONEMIC[arPhIdx % AR_PHONEMIC.length];
+  document.getElementById('arGameStage').innerHTML = `<div style="text-align:center;">
+    <h3 style="margin-top:0; color:#4c1d95;">👂 أين تسمع صوت الحرف (<span style="color:#e11d48; font-size:1.6rem;">${q.char}</span>)؟</h3>
+    <div style="font-size:3.8rem;">${q.emoji}</div><button class="speak-btn" onclick="speakArabic('${q.word}')">🔊 استمع</button>
+    <div style="margin-top:6px;">الكلمة: <strong style="font-size:1.25rem;">${q.word}</strong></div>
+    <div class="game-options-row"><button class="big-choice-btn" onclick="arCheckPh(0,this)">🚂 أول</button><button class="big-choice-btn" onclick="arCheckPh(1,this)">🚃 وسط</button><button class="big-choice-btn" onclick="arCheckPh(2,this)">🚋 آخر</button></div>
+    <div class="feedback-banner" id="arPhFb"></div><button class="tool-btn" onclick="arPhIdx++; arRenderPhonemicGame();">التالي ⬅️</button></div>`;
+}
+function arCheckPh(c, btn) {
+  const q = AR_PHONEMIC[arPhIdx % AR_PHONEMIC.length], fb = document.getElementById('arPhFb');
+  if (c === q.ans) { btn.classList.add('correct'); fb.className = 'feedback-banner ok'; fb.textContent = `🌟 ممتاز! (+1 نجمة)`; addStars(1); playSuccess(); }
+  else { btn.classList.add('wrong'); fb.className = 'feedback-banner err'; fb.textContent = '🤔 حاول مجدداً!'; playError(); }
+}
+
+const AR_SYL_PUZZLES = [{word:'بَابٌ',emoji:'🚪',parts:[{t:'بَا',s:'بَا'},{t:'بٌ',s:'بُنْ'}]},{word:'مَدْرَسَةٌ',emoji:'🏫',parts:[{t:'مَدْ',s:'مَدْ'},{t:'رَ',s:'رَ'},{t:'سَةٌ',s:'سَتُنْ'}]},{word:'جَمَلٌ',emoji:'🐪',parts:[{t:'جَـ',s:'جَ'},{t:'ـمَـ',s:'مَ'},{t:'ـلٌ',s:'لُنْ'}]}];
+let arSylIdx = 0, arBuilt = [], arShuf = [];
+function arRenderSyllableGame() {
+  const p = AR_SYL_PUZZLES[arSylIdx % AR_SYL_PUZZLES.length]; arBuilt = [];
+  arShuf = p.parts.map((o, i) => ({...o, id: i, used: false})).sort(() => Math.random() - 0.5);
+  if (arShuf.every((x, i) => x.id === i) && arShuf.length > 1) [arShuf[0], arShuf[1]] = [arShuf[1], arShuf[0]];
+  arDrawSylUI();
+}
+function arDrawSylUI() {
+  const p = AR_SYL_PUZZLES[arSylIdx % AR_SYL_PUZZLES.length];
+  document.getElementById('arGameStage').innerHTML = `<div style="text-align:center;">
+    <h3 style="margin-top:0; color:#4c1d95;">🚂 ركّب المقاطع بالترتيب الصحيح:</h3><div style="font-size:3.4rem;">${p.emoji}</div>
+    <button class="speak-btn secondary" onclick="speakArabic('${p.word}')">🔊 استمع</button>
+    <div style="margin:16px auto; min-height:64px; max-width:450px; background:#f8fafc; border:3px dashed #94a3b8; border-radius:16px; display:flex; align-items:center; justify-content:center; gap:8px; padding:10px; font-size:1.9rem; font-weight:900;">
+      ${arBuilt.length ? arBuilt.map(b => `<span class="syllable-chip syl-${b.id % 4}">${b.t}</span>`).join(' + ') : '<span style="font-size:0.95rem; color:#94a3b8;">اضغط على المقاطع في الأسفل</span>'}
+    </div>
+    <div class="game-options-row">${arShuf.map((sp, i) => `<button class="big-choice-btn" ${sp.used?'disabled style="opacity:0.35;"':''} onclick="arPickSyl(${i})">${sp.t}</button>`).join('')}</div>
+    <div class="feedback-banner" id="arSylFb"></div>
+    <div style="display:flex; gap:10px; justify-content:center;"><button class="tool-btn" onclick="arRenderSyllableGame()">🔄 إعادة</button><button class="tool-btn" onclick="arSylIdx++; arRenderSyllableGame();">التالي ⬅️</button></div></div>`;
+}
+function arPickSyl(i) {
+  const p = AR_SYL_PUZZLES[arSylIdx % AR_SYL_PUZZLES.length], item = arShuf[i];
+  item.used = true; arBuilt.push(item); speakArabic(item.s); arDrawSylUI();
+  if (arBuilt.length === p.parts.length) {
+    const fb = document.getElementById('arSylFb');
+    if (arBuilt.every((b, idx) => b.id === idx)) { fb.className = 'feedback-banner ok'; fb.textContent = `🎉 رائع! "${p.word}" (+2 نجمة)`; addStars(2); playSuccess(); }
+    else { fb.className = 'feedback-banner err'; fb.textContent = '❌ أعد الترتيب!'; playError(); }
+  }
+}
+
+const AR_CONF = [{target:'ب',dist:'ت',tip:'نقطة الباء في الأسفل!'},{target:'ج',dist:'ح',tip:'نقطة الجيم في بطنها!'},{target:'س',dist:'ش',tip:'السين بدون نقاط!'},{target:'د',dist:'ر',tip:'الدال يجلس على السطر!'}];
+let arConfIdx = 0, arConfGrid = [];
+function arRenderConfusableGame() {
+  const p = AR_CONF[arConfIdx % AR_CONF.length]; arConfGrid = [];
+  for (let i=0;i<4;i++) arConfGrid.push({ch:p.target, found:false});
+  for (let i=0;i<4;i++) arConfGrid.push({ch:p.dist, found:false});
+  arConfGrid.sort(() => Math.random() - 0.5); arDrawConfUI();
+}
+function arDrawConfUI() {
+  const p = AR_CONF[arConfIdx % AR_CONF.length];
+  document.getElementById('arGameStage').innerHTML = `<div style="text-align:center;">
+    <h3 style="margin-top:0; color:#4c1d95;">🔍 اصطد الحرف: <span style="color:#e11d48; font-size:2rem;">${p.target}</span> (واحذر من ${p.dist}!)</h3>
+    <div class="articulation-box" style="max-width:440px; margin:8px auto;">💡 ${p.tip}</div>
+    <div class="game-options-row" style="max-width:500px; margin:14px auto;">${arConfGrid.map((it, i) => `<button class="big-choice-btn ${it.found?'correct':''}" style="min-width:92px; font-size:2rem;" ${it.found?'disabled':''} onclick="arCatchConf(${i},this)">${it.ch}</button>`).join('')}</div>
+    <div class="feedback-banner" id="arConfFb"></div><button class="tool-btn" onclick="arConfIdx++; arRenderConfusableGame();">تحدٍ جديد ⬅️</button></div>`;
+}
+function arCatchConf(i, btn) {
+  const p = AR_CONF[arConfIdx % AR_CONF.length];
+  if (arConfGrid[i].ch === p.target) {
+    arConfGrid[i].found = true; playTone(620, 0.1); arDrawConfUI();
+    if (arConfGrid.every(x => x.ch !== p.target || x.found)) { const fb = document.getElementById('arConfFb'); fb.className = 'feedback-banner ok'; fb.textContent = '🏆 بطل! (+2 نجمة)'; addStars(2); playSuccess(); }
+  } else { btn.classList.add('wrong'); playError(); }
+}
+
+const AR_DICT = ['بَاب','دَار','قَلَم','جَمَل','شَمْس','حَلِيب','عَلَم'];
+let arDictIdx = 0, arDictStep = 1, arMiniStrokes = [], arMiniDraw = false;
+function arRenderDictationGame() {
+  const w = AR_DICT[arDictIdx % AR_DICT.length];
+  document.getElementById('arGameStage').innerHTML = `<div>
+    <h3 style="margin-top:0; text-align:center; color:#4c1d95;">🛡️ الإملاء الوقائي (التذكر الرباعي)</h3>
+    <div class="steps-bar">
+      <div class="step-box ${arDictStep===1?'active':arDictStep>1?'done':''}">1️⃣ السماعي</div>
+      <div class="step-box ${arDictStep===2?'active':arDictStep>2?'done':''}">2️⃣ البصري</div>
+      <div class="step-box ${arDictStep===3?'active':arDictStep>3?'done':''}">3️⃣ النطقي</div>
+      <div class="step-box ${arDictStep===4?'active':''}">4️⃣ الكتابة</div>
+    </div>
+    <div style="text-align:center; background:#f8fafc; border-radius:16px; padding:16px; border:1px solid var(--border);">
+      ${arDictStep===1 ? `<button class="speak-btn" onclick="speakArabic('${w}')">🔊 استمع للكلمة</button><div style="margin-top:12px;"><button class="speak-btn secondary" onclick="arDictStep=2; arRenderDictationGame();">التالي ⬅️</button></div>`
+      : arDictStep===2 ? `<div style="font-size:3rem; font-weight:900; color:#1e3a8a;">${w}</div><button class="speak-btn secondary" onclick="arDictStep=3; arRenderDictationGame();">التالي ⬅️</button>`
+      : arDictStep===3 ? `<p style="font-weight:800;">انطق الكلمة ومثّل حركاتها بيدك!</p><button class="speak-btn amber" onclick="arDictStep=4; arRenderDictationGame();">للخطوة الأخيرة ⬅️</button>`
+      : `<div class="mini-canvas-wrap"><canvas id="arMiniDictationCanvas"></canvas></div><div id="arDictRev" style="display:none; font-size:2.2rem; font-weight:900; color:#166534;">${w}</div>
+         <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+           <button class="tool-btn" onclick="arMiniStrokes=[]; arRedrawMini();">🗑️ مسح</button>
+           <button class="speak-btn secondary" onclick="document.getElementById('arDictRev').style.display='block'; speakArabic('${w}');">👁️ كشف النموذج</button>
+           <button class="speak-btn" onclick="addStars(2); playSuccess(); arDictIdx++; arDictStep=1; arMiniStrokes=[]; arRenderDictationGame();">✅ أحسنت! (+2 نجمة)</button>
+         </div>`}
+    </div></div>`;
+  if (arDictStep === 4) setTimeout(arInitMiniDict, 30);
+}
+function arInitMiniDict() {
+  const c = document.getElementById('arMiniDictationCanvas'); if (!c) return;
+  const w = c.parentElement, dpr = window.devicePixelRatio || 1;
+  c.width = w.clientWidth * dpr; c.height = w.clientHeight * dpr; c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+  const gp = e => { const r = c.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; };
+  c.onpointerdown = e => { c.setPointerCapture(e.pointerId); arMiniDraw = true; arMiniStrokes.push([gp(e)]); arRedrawMini(); };
+  c.onpointermove = e => { if (!arMiniDraw) return; arMiniStrokes[arMiniStrokes.length - 1].push(gp(e)); arRedrawMini(); };
+  c.onpointerup = () => { arMiniDraw = false; }; arRedrawMini();
+}
+function arRedrawMini() {
+  const c = document.getElementById('arMiniDictationCanvas'); if (!c) return;
+  const ctx = c.getContext('2d'), w = c.clientWidth, h = c.clientHeight; ctx.clearRect(0, 0, w, h);
+  ctx.beginPath(); ctx.moveTo(0, h*0.65); ctx.lineTo(w, h*0.65); ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+  arMiniStrokes.forEach(pts => { ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); for (let i=1;i<pts.length;i++) ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke(); });
+}
+
+function arRenderRoutineTable() {
+  let html = `<thead><tr><th>الحرف</th><th>فتحة</th><th>ضمة</th><th>كسرة</th><th>سكون</th><th>مد أ</th><th>مد و</th><th>مد ي</th><th>تنوين فتح</th><th>تنوين ضم</th><th>تنوين كسر</th></tr></thead><tbody>`;
+  AR_LETTERS.forEach(d => {
+    const c = d.char;
+    const cells = [{t:`${c}َ`,s:`${c}َ`},{t:`${c}ُ`,s:`${c}ُ`},{t:`${c}ِ`,s:`${c}ِ`},{t:`أَ${c}ْ`,s:`أَ${c}ْ`},{t:`${c}َا`,s:`${c}َا`},{t:`${c}ُو`,s:`${c}ُو`},{t:`${c}ِي`,s:`${c}ِي`},{t:`${c}ًا`,s:`${c}َنْ`},{t:`${c}ٌ`,s:`${c}ُنْ`},{t:`${c}ٍ`,s:`${c}ِنْ`}];
+    html += `<tr><td class="row-head" style="color:${d.colorHex};">${c==='ه'?'هـ':c}</td>`;
+    cells.forEach(x => { html += `<td class="cell-syl" onclick="speakArabic('${x.s}')">${x.t}</td>`; });
+    html += `</tr>`;
+  });
+  document.getElementById('arRoutineTable').innerHTML = html + '</tbody>';
+}
+function arTriggerSpotlight() { const c = document.querySelectorAll('#arRoutineTable td.cell-syl'); c.forEach(x=>x.classList.remove('spotlight')); c[Math.floor(Math.random()*c.length)].classList.add('spotlight'); playTone(580,0.14); }
+function arClearSpotlight() { document.querySelectorAll('#arRoutineTable td.cell-syl').forEach(x=>x.classList.remove('spotlight')); }
+
+function arSetPrintMode(mode, btn) {
+  arPrintMode = mode; ['arPmSingle','arPmU2','arPmU3','arPmAll'].forEach(id => document.getElementById(id).classList.remove('active'));
+  if (btn) btn.classList.add('active'); arRenderPrintableArea();
+}
+
+function arBuild4RowsFoussaSVG(d) {
+  const ch = d.char;
+  const rows = [
+    { lbl:'منفصل وأول', items:[d.positions[3].form, d.positions[0].form, d.positions[3].form, d.positions[0].form] },
+    { lbl:'وسط وآخر', items:[d.positions[1].form, d.positions[2].form, d.positions[1].form, d.positions[2].form] },
+    { lbl:'الحركات', items:[`${ch}َ`, `${ch}ُ`, `${ch}ِ`, `أَ${ch}ْ`] },
+    { lbl:'مد وتنوين', items:[`${ch}َا`, `${ch}ُو`, `${ch}ًا`, `${ch}ٍ`] }
+  ];
+  const slotCenters = [530, 385, 240, 95]; let svgRows = '';
+  rows.forEach((r, rowIdx) => {
+    const yOff = rowIdx * 76, l1 = yOff+10, l2 = yOff+21, l3 = yOff+32, base = yOff+43, b1 = yOff+54, b2 = yOff+65;
+    svgRows += `<line x1="12" y1="${l1}" x2="606" y2="${l1}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5,4"/><line x1="12" y1="${l2}" x2="606" y2="${l2}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5,4"/><line x1="12" y1="${l3}" x2="606" y2="${l3}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5,4"/><line x1="12" y1="${base}" x2="690" y2="${base}" stroke="${d.colorHex}" stroke-width="2.2"/><line x1="12" y1="${b1}" x2="606" y2="${b1}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5,4"/><line x1="12" y1="${b2}" x2="606" y2="${b2}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5,4"/><rect x="612" y="${yOff+18}" width="78" height="22" rx="6" fill="${d.colorBg}" stroke="${d.colorHex}" stroke-width="1"/><text x="651" y="${yOff+33}" text-anchor="middle" font-size="11" fill="${d.colorHex}" font-weight="bold" font-family="Segoe UI, Tahoma">${r.lbl}</text>`;
+    r.items.forEach((item, colIdx) => {
+      const cx = slotCenters[colIdx], plainLen = item.replace(/[\u064B-\u065Fـ]/g, '').length, dotOff = plainLen >= 2 ? 24 : 16;
+      svgRows += `<text x="${cx}" y="${base}" text-anchor="middle" font-size="30" font-weight="900" fill="#94a3b8" fill-opacity="0.42" font-family="Segoe UI, Tahoma">${item}</text><circle cx="${cx + dotOff}" cy="${base - 11}" r="3.4" fill="#e11d48"/>`;
+    });
+  });
+  return `<svg viewBox="0 0 700 304" width="100%" style="display:block;">${svgRows}</svg>`;
+}
+
+function arBuildPageA(d, idx) {
+  const ch = d.char, disp = ch === 'ه' ? 'هـ' : ch;
+  const mix = [disp, d.confusables[0], disp, d.confusables[1], disp, d.confusables[2]||d.confusables[0], disp, d.confusables[0], d.confusables[1], disp];
+  const sl = [{t:`${ch}َ`,n:'فتحة',h:'⬆️'},{t:`${ch}ُ`,n:'ضمة',h:'👌'},{t:`${ch}ِ`,n:'كسرة',h:'⬇️'},{t:`أَ${ch}ْ`,n:'سكون',h:'✊'},{t:`${ch}َا`,n:'مد أ',h:'🙌'},{t:`${ch}ُو`,n:'مد و',h:'🔄'},{t:`${ch}ِي`,n:'مد ي',h:'👇'}];
+  const tn = [{t:`${ch}ًا`,n:'تنوين الفتح',h:'🔔⬆️'},{t:`${ch}ٌ`,n:'تنوين الضم',h:'🔔👌'},{t:`${ch}ٍ`,n:'تنوين الكسر',h:'🔔⬇️'}];
+  return `<div class="a4-sheet"><div>
+    <div class="sheet-header" style="border-color:${d.colorHex};"><div><div class="sheet-title" style="color:${d.colorHex};">🌟 بطاقة البطل (${idx+1} – أ): ${d.name} — الاكتشاف والتلوين</div><div style="font-size:0.76rem; color:#475569; font-weight:700;">${d.unitLabel}</div></div><div class="sheet-meta"><span class="crayon-badge" style="color:${d.colorHex};">🖍️ ${d.colorName}</span><span style="color:${d.colorHex};">☆☆☆☆☆</span></div></div>
+    <div style="display:grid; grid-template-columns:1fr 1.15fr; gap:10px; margin-bottom:8px;">
+      <div class="ws-box" style="border-color:${d.colorHex}; margin:0; text-align:center;"><div class="ws-box-title" style="color:${d.colorHex};"><span>🖍️ 1. لوّن الحرف الكبير</span><span>${d.emoji}</span></div><div class="hollow-letter" style="-webkit-text-stroke:2.8px ${d.colorHex};">${disp}</div><div style="font-size:0.74rem; color:#475569; font-weight:700;">💡 ${d.articulation}</div></div>
+      <div class="ws-box" style="margin:0; display:flex; flex-direction:column; justify-content:space-between;"><div class="ws-box-title" style="color:${d.colorHex};"><span>🚂 2. الكلمة المرجعية والقطار</span><span>${d.emoji}</span></div><div style="text-align:center; font-size:2.1rem; font-weight:900;">${d.keyword}</div><div class="train-row">${d.syllables.map(s => `<div class="train-car" style="border-color:${d.colorHex};">${s.t}</div>`).join('')}</div></div>
+    </div>
+    <div class="ws-box" style="border-color:${d.colorHex};"><div class="ws-box-title" style="color:${d.colorHex};"><span>🎵 3. بستان الحالات الـ 10 (اقرأ ولوّن):</span></div><div class="ws-states-section"><div class="ws-states-row" style="grid-template-columns:repeat(7,1fr);">${sl.map(s=>`<div class="ws-state-cell"><span class="ws-state-char">${s.t}</span><span class="ws-state-name">${s.n}</span><span class="ws-state-hint">${s.h}</span></div>`).join('')}</div><div class="ws-states-row" style="grid-template-columns:repeat(3,1fr);">${tn.map(s=>`<div class="ws-state-cell" style="border-color:${d.colorHex};"><span class="ws-state-char">${s.t}</span><span class="ws-state-name" style="color:${d.colorHex};">${s.n}</span><span class="ws-state-hint">${s.h}</span></div>`).join('')}</div></div></div>
+    <div class="ws-box" style="margin:0;"><div class="ws-box-title" style="color:${d.colorHex};"><span>🎨 4. لوّن باللون (${d.colorName}) فقاعات حرف (${disp}) فقط!</span></div><div class="bubbles-grid">${mix.map(m => `<div class="bubble-circle">${m}</div>`).join('')}</div></div>
+  </div><div class="ws-footer"><span>الاسم: .............................</span><span>${AUTHOR_CREDIT}</span></div></div>`;
+}
+
+function arBuildPageB(d, idx) {
+  const disp = d.char === 'ه' ? 'هـ' : d.char;
+  return `<div class="a4-sheet"><div>
+    <div class="sheet-header" style="border-color:${d.colorHex};"><div><div class="sheet-title" style="color:${d.colorHex};">✍️ بطاقة البطل (${idx+1} – ب): ${d.name} — الخط والتركيب</div><div style="font-size:0.76rem; color:#475569; font-weight:700;">مقياس الفسح: ${d.foussa}</div></div><div class="sheet-meta"><span class="crayon-badge" style="color:${d.colorHex};">🖍️ ${d.colorName}</span></div></div>
+    <div class="ws-box" style="border-color:${d.colorHex};"><div class="ws-box-title" style="color:${d.colorHex};"><span>📏 5. أخطّط فوق كل حرف ثم أعيده على السطر الملوّن (🔴 نقطة البداية):</span></div>${arBuild4RowsFoussaSVG(d)}</div>
+    <div class="ws-box"><div class="ws-box-title" style="color:${d.colorHex};"><span>⭕ 6. أحط حرف (${disp}) بدائرة ملوّنة في كل كلمة:</span></div><div class="ws-pos-grid">${d.positions.map(p => `<div class="ws-pos-cell" style="border-color:${d.colorHex};"><div class="ws-pos-lbl">${p.title} (${p.form})</div><div class="ws-pos-word">${p.word}</div></div>`).join('')}</div></div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:8px;">
+      <div class="ws-box" style="margin:0;"><div class="ws-box-title" style="color:${d.colorHex};"><span>🧩 7. أكمل الحرف الناقص (${disp}):</span></div><div style="text-align:center; font-size:1.85rem; font-weight:900; padding:6px 0;">${d.missingTask.prompt}</div></div>
+      <div class="ws-box" style="margin:0;"><div class="ws-box-title" style="color:${d.colorHex};"><span>🚂 8. أركّب المقاطع:</span><span>${d.buildTask.hint}</span></div><div style="text-align:center; font-size:1.45rem; font-weight:900; padding:6px 0;">${d.buildTask.parts.join(' + ')} = ...........</div></div>
+    </div>
+    <div class="mood-bar"><span>كيف أقيّم عملي؟</span><span>😀 ممتاز</span><span>🙂 جيد</span><span>💪 سأتدرب أكثر</span></div>
+  </div><div class="ws-footer"><span>إمضاء الولي/المعلم: ....................</span><span>${AUTHOR_CREDIT}</span></div></div>`;
+}
+
+function arBuildCover() {
+  return `<div class="a4-sheet" style="justify-content:center; text-align:center; border:3px double #1e3a8a;"><div style="border:2px dashed #0f766e; border-radius:20px; padding:18px 14px;">
+    <div style="font-size:1rem; font-weight:800; color:#0f766e;">الجمهورية الجزائرية الديمقراطية الشعبية — التعليم الابتدائي (س1)</div>
+    <h1 style="font-size:2.3rem; color:#1e3a8a; margin:8px 0 4px;">📚 كُرّاس البطل الصغير — اللغة العربية</h1>
+    <h2 style="font-size:1.25rem; color:#e11d48; margin:0 0 12px;">مراجعة وتثبيت حروف الفصل الأول (12 حرفاً) بالألوان والفسح</h2>
+    <div style="background:#f8fafc; border:2px solid #1e3a8a; border-radius:16px; padding:12px 16px; max-width:480px; margin:12px auto; text-align:right; font-weight:800;">
+      <div style="margin-bottom:6px; color:#1e3a8a; border-bottom:1.5px dashed #cbd5e1; padding-bottom:6px;">✍️ ${AUTHOR_CREDIT}</div>
+      <div style="margin-bottom:6px;">👤 اسم التلميذ(ة): ....................................................</div>
+      <div>🏫 المدرسة / القسم: .................................................</div>
+    </div>
+    <h3 style="color:#1e3a8a; margin:12px 0 8px;">🎨 خريطة الألوان والنجوم للحروف الـ 12:</h3>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px; max-width:560px; margin:0 auto;">${AR_LETTERS.map(l => `<div style="border:2px solid ${l.colorHex}; border-radius:12px; padding:6px 4px;"><div style="font-size:2rem; font-weight:900; color:#fff; -webkit-text-stroke:2px ${l.colorHex}; paint-order:stroke fill;">${l.char==='ه'?'هـ':l.char}</div><div style="font-size:0.72rem; font-weight:800; color:${l.colorHex};">🖍️ ${l.colorName}</div></div>`).join('')}</div>
+  </div></div>`;
+}
+
+function arBuildSummaryCert() {
+  return `<div class="a4-sheet"><div>
+    <div class="sheet-header"><div class="sheet-title">⚡ لوحة القراءة الشاملة (الحالات الـ 10 بالتنوين الثلاثة)</div></div>
+    <table style="width:100%; border-collapse:collapse; text-align:center; font-size:0.94rem; margin-bottom:12px;">
+      <thead><tr style="background:#1e3a8a; color:#fff;"><th style="border:1px solid #64748b; padding:4px;">حرف</th><th style="border:1px solid #64748b;">فتحة</th><th style="border:1px solid #64748b;">ضمة</th><th style="border:1px solid #64748b;">كسرة</th><th style="border:1px solid #64748b;">سكون</th><th style="border:1px solid #64748b;">مد أ</th><th style="border:1px solid #64748b;">مد و</th><th style="border:1px solid #64748b;">مد ي</th><th style="border:1px solid #64748b;">ت.فتح</th><th style="border:1px solid #64748b;">ت.ضم</th><th style="border:1px solid #64748b;">ت.كسر</th></tr></thead>
+      <tbody>${AR_LETTERS.map(d => { const c = d.char; return `<tr><td style="border:1px solid #94a3b8; font-weight:900; color:${d.colorHex};">${c==='ه'?'هـ':c}</td><td style="border:1px solid #94a3b8;">${c}َ</td><td style="border:1px solid #94a3b8;">${c}ُ</td><td style="border:1px solid #94a3b8;">${c}ِ</td><td style="border:1px solid #94a3b8;">أَ${c}ْ</td><td style="border:1px solid #94a3b8;">${c}َا</td><td style="border:1px solid #94a3b8;">${c}ُو</td><td style="border:1px solid #94a3b8;">${c}ِي</td><td style="border:1px solid #94a3b8;">${c}ًا</td><td style="border:1px solid #94a3b8;">${c}ٌ</td><td style="border:1px solid #94a3b8;">${c}ٍ</td></tr>`; }).join('')}</tbody>
+    </table>
+    <div style="border:3px double #d97706; border-radius:18px; padding:12px; text-align:center; background:#fffbeb;">
+      <div style="font-size:1.35rem; font-weight:900; color:#92400e;">🏆 شهادة البطل الصغير في اللغة العربية</div>
+      <p style="font-weight:800; margin:6px 0;">نُهنّئ البطل(ة): ............................................. على إتقان حروف الفصل الأول الـ 12!</p>
+      <div style="font-size:0.88rem; font-weight:800; color:#1e3a8a;">${AUTHOR_CREDIT}</div>
+    </div>
+  </div></div>`;
+}
+
+function arRenderPrintableArea() {
+  const area = document.getElementById('arPrintableArea');
+  if (arPrintMode === 'single') { const d = AR_LETTERS[arLetterIdx]; area.innerHTML = arBuildPageA(d, arLetterIdx) + arBuildPageB(d, arLetterIdx); return; }
+  let html = arBuildCover();
+  AR_LETTERS.forEach((d, idx) => { if (arPrintMode === 'all' || d.unit === arPrintMode) html += arBuildPageA(d, idx) + arBuildPageB(d, idx); });
+  if (arPrintMode === 'all') html += arBuildSummaryCert();
+  area.innerHTML = html;
+}
+
+// ==================== 3. MATHEMATICS MODULE ENGINE ====================
+const MATH_WORDS = ['صِفْرٌ','وَاحِدٌ','اثْنَانِ','ثَلَاثَةٌ','أَرْبَعَةٌ','خَمْسَةٌ','سِتَّةٌ','سَبْعَةٌ','ثَمَانِيَةٌ','تِسْعَةٌ','عَشَرَةٌ','أَحَدَ عَشَرَ','اثْنَا عَشَرَ','ثَلَاثَةَ عَشَرَ','أَرْبَعَةَ عَشَرَ','خَمْسَةَ عَشَرَ','سِتَّةَ عَشَرَ','سَبْعَةَ عَشَرَ','ثَمَانِيَةَ عَشَرَ','تِسْعَةَ عَشَرَ','عِشْرُونَ'];
+const DIGIT_START = { 0:{dx:0,dy:-26}, 1:{dx:-4,dy:-25}, 2:{dx:-8,dy:-22}, 3:{dx:-8,dy:-23}, 4:{dx:4,dy:-26}, 5:{dx:7,dy:-26}, 6:{dx:6,dy:-25}, 7:{dx:-8,dy:-26}, 8:{dx:0,dy:-25}, 9:{dx:6,dy:-22} };
+let mathNum = 14, mathOpA = 8, mathOpSign = '+', mathOpB = 5, mathGame = 'friends10', mathPrintMode = 'single';
+
+function mathSwitchTab(id, btn) {
+  const root = document.getElementById('module-math');
+  root.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active')); if (btn) btn.classList.add('active');
+  root.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('math-tab-' + id).classList.add('active');
+  if (id === 'print') { mathRenderRibbon('mathPrintNumberRibbon'); mathRenderPrintable(); }
+}
+function mathSpeakNumber(n) { speakArabic(MATH_WORDS[n] || String(n)); }
+function mathRenderRibbon(targetId) {
+  const rb = document.getElementById(targetId); if (!rb) return; rb.innerHTML = '';
+  for (let i=0;i<=20;i++) {
+    const btn = document.createElement('button');
+    btn.className = 'num-pill'+(i===0?' is-zero':'')+(i===10?' is-ten':'')+(i===20?' is-twenty':'')+(i===mathNum?' active':'');
+    btn.textContent = i; btn.onclick = () => { mathSelectNumber(i); mathSpeakNumber(i); }; rb.appendChild(btn);
+  }
+}
+function mathSelectNumber(n) {
+  mathNum = Math.max(0, Math.min(20, n)); mathRenderRibbon('mathNumberRibbon'); mathRenderRibbon('mathPrintNumberRibbon');
+  document.getElementById('mathUnitBadge').textContent = mathNum<=10?'المقطع 01: الأعداد من 0 إلى 10':(mathNum<20?'المقطع 02: الأعداد من 11 إلى 19':'المقطع 02: العدد 20 (عشرتان)');
+  document.getElementById('mathGiantNumDisplay').innerHTML = mathNum<10?`<span class="digit-unit">${mathNum}</span>`:`<span class="digit-ten">${Math.floor(mathNum/10)}</span><span class="digit-unit">${mathNum%10}</span>`;
+  document.getElementById('mathWordDisplay').textContent = MATH_WORDS[mathNum];
+  const tens=Math.floor(mathNum/10), units=mathNum%10;
+  document.getElementById('mathPvTens').textContent = tens; document.getElementById('mathPvUnits').textContent = units;
+  const isEven = mathNum%2===0; let pd = isEven?`عدد زوجي (نصفه: <span class="math-expr">${mathNum/2}</span>)`:'عدد فردي';
+  if (mathNum<=10) pd += ` — ضعفه: <span class="math-expr">${mathNum*2}</span>`;
+  document.getElementById('mathParityDouble').innerHTML = pd;
+  const pairsEl = document.getElementById('mathPairsList'); pairsEl.innerHTML = '';
+  if (mathNum===0) pairsEl.innerHTML='<span class="math-expr">0 + 0 = 0</span>';
+  else for (let k=0;k<=Math.min(Math.floor(mathNum/2),5);k++) {
+    const b=mathNum-k, chip=document.createElement('button'); chip.className='tool-btn';
+    chip.innerHTML=`<span class="math-expr">${b} + ${k} = ${mathNum}</span>`;
+    chip.onclick=()=>speakArabic(`${MATH_WORDS[b]} زائد ${MATH_WORDS[k]} يساوي ${MATH_WORDS[mathNum]}`); pairsEl.appendChild(chip);
+  }
+  const stage = document.getElementById('mathBlocksStage');
+  if (mathNum===0) stage.innerHTML='<div style="font-weight:800;color:#64748b;direction:rtl;">لا توجد مربعات (0 = فراغ)</div>';
+  else {
+    let bHtml = '';
+    if (tens>0) bHtml += `<div style="display:flex;flex-direction:column;align-items:center;gap:6px;"><div style="display:flex;gap:10px;">${Array(tens).fill(`<div class="ten-bar-col">${Array(10).fill('<div class="ten-bar-cell"></div>').join('')}</div>`).join('')}</div><span style="font-size:0.82rem;font-weight:800;color:#047857;direction:rtl;">أعمدة العشرات (${tens})</span></div>`;
+    if (units>0) bHtml += `<div style="display:flex;flex-direction:column;align-items:center;gap:6px;"><div class="unit-sq-grid">${Array(units).fill('<div class="unit-sq"></div>').join('')}</div><span style="font-size:0.82rem;font-weight:800;color:#1d4ed8;direction:rtl;">مربعات الوحدات (${units})</span></div>`;
+    stage.innerHTML = bHtml;
+  }
+  const wrap = document.getElementById('mathInteractiveTenFrames');
+  let tfHtml = `<div class="ten-frame-box" style="border-color:#10b981;background:#f0fdf4;"><div class="ten-frame-title" style="color:#047857;"><span>🟢 العشرة الأولى (1–10)</span><span>${Math.min(mathNum,10)} / 10</span></div><div class="ten-frame-grid">`;
+  for (let i=1;i<=10;i++) { const f=i<=mathNum; tfHtml += `<div class="tf-cell" onclick="mathSelectNumber(${f&&i===mathNum?i-1:i})">${f?'<div class="counter-dot dot-ten"></div>':''}</div>`; }
+  tfHtml += `</div></div><div class="ten-frame-box" style="border-color:#3b82f6;background:#eff6ff;"><div class="ten-frame-title" style="color:#1d4ed8;"><span>🔵 العشرة الثانية (11–20)</span><span>${Math.max(0,mathNum-10)} / 10</span></div><div class="ten-frame-grid">`;
+  for (let i=11;i<=20;i++) { const f=i<=mathNum; tfHtml += `<div class="tf-cell" onclick="mathSelectNumber(${f&&i===mathNum?i-1:i})">${f?'<div class="counter-dot dot-unit"></div>':''}</div>`; }
+  wrap.innerHTML = tfHtml + `</div></div>`;
+  if (document.getElementById('math-tab-print').classList.contains('active') && mathPrintMode==='single') mathRenderPrintable();
+}
+
+function mathLoadOp(a,s,b){mathOpA=a;mathOpSign=s;mathOpB=b;mathRenderOpLab();mathSpeakOp();}
+function mathSetOp(s){mathOpSign=s;if(s==='-'&&mathOpB>mathOpA)mathOpB=mathOpA;if(s==='+'&&mathOpA+mathOpB>20)mathOpB=20-mathOpA;mathRenderOpLab();}
+function mathChangeOpNum(w,d){if(w==='a'){mathOpA=Math.max(0,Math.min(20,mathOpA+d));if(mathOpSign==='+'&&mathOpA+mathOpB>20)mathOpB=20-mathOpA;if(mathOpSign==='-'&&mathOpB>mathOpA)mathOpB=mathOpA;}else{const m=mathOpSign==='+'?(20-mathOpA):mathOpA;mathOpB=Math.max(0,Math.min(m,mathOpB+d));}mathRenderOpLab();}
+function mathSpeakOp(){const r=mathOpSign==='+'?mathOpA+mathOpB:mathOpA-mathOpB;speakArabic(`${MATH_WORDS[mathOpA]} ${mathOpSign==='+'?'زائد':'ناقص'} ${MATH_WORDS[mathOpB]} يساوي ${MATH_WORDS[r]}`);}
+function mathRenderOpLab(){
+  const res=mathOpSign==='+'?mathOpA+mathOpB:mathOpA-mathOpB;
+  document.getElementById('mathOpADisplay').textContent=mathOpA; document.getElementById('mathOpBDisplay').textContent=mathOpB;
+  document.getElementById('mathOpResultDisplay').textContent=res; document.getElementById('mathCtrlAVal').textContent=mathOpA; document.getElementById('mathCtrlBVal').textContent=mathOpB;
+  const sEl=document.getElementById('mathOpSignDisplay'); sEl.textContent=mathOpSign; sEl.style.color=mathOpSign==='+'?'#16a34a':'#e11d48';
+  document.getElementById('mathBtnPlus').classList.toggle('active',mathOpSign==='+'); document.getElementById('mathBtnMinus').classList.toggle('active',mathOpSign==='-');
+  const tf=document.getElementById('mathOpTenFrameCard'); let cHtml='';
+  if(mathOpSign==='+'){for(let i=1;i<=20;i++)cHtml+=`<div class="tf-cell" style="height:36px;">${i<=mathOpA?'<div class="counter-dot dot-ten"></div>':i<=res?'<div class="counter-dot dot-second"></div>':''}</div>`;tf.innerHTML=`<h4 style="color:#065f46;">🔴 التمثيل بالقريصات (الجمع = ضمّ)</h4><div style="font-size:0.84rem;margin-bottom:8px;font-weight:700;">🟢 (<span class="math-expr">${mathOpA}</span>) + 🟠 (<span class="math-expr">${mathOpB}</span>) = <strong><span class="math-expr">${res}</span></strong></div><div class="ten-frame-grid" style="grid-template-columns:repeat(10,1fr);gap:4px;">${cHtml}</div>`;}
+  else{for(let i=1;i<=20;i++)cHtml+=`<div class="tf-cell" style="height:36px;">${i<=res?'<div class="counter-dot dot-unit"></div>':i<=mathOpA?'<div class="counter-dot dot-crossed"></div>':''}</div>`;tf.innerHTML=`<h4 style="color:#be123c;">✂️ التمثيل بالشطب (الطرح = نحذف)</h4><div style="font-size:0.84rem;margin-bottom:8px;font-weight:700;">🔵 كان (<span class="math-expr">${mathOpA}</span>)، ❌ شطبنا (<span class="math-expr">${mathOpB}</span>)، بقي <strong><span class="math-expr">${res}</span></strong></div><div class="ten-frame-grid" style="grid-template-columns:repeat(10,1fr);gap:4px;">${cHtml}</div>`;}
+  const hc=document.getElementById('mathOpSmartHintCard');
+  if(mathOpSign==='+'&&mathOpA<10&&mathOpB<10&&res>10){const n=10-mathOpA,rem=mathOpB-n;hc.className='strategy-card make-ten-highlight';hc.innerHTML=`<h4 style="color:#047857;">🌟 المرور إلى العشرة!</h4><p style="margin:4px 0;font-size:0.9rem;font-weight:700;">العدد <span class="math-expr">${mathOpA}</span> يحتاج <span class="math-expr">${n}</span> من <span class="math-expr">${mathOpB}</span> ليصبح <span class="math-expr">10</span>، ويبقى <span class="math-expr">${rem}</span> ← <span class="math-expr" style="color:#047857;">10 + ${rem} = ${res}</span></p>`;}
+  else if(mathOpSign==='+'){const big=Math.max(mathOpA,mathOpB),sm=Math.min(mathOpA,mathOpB),st=[];for(let k=1;k<=sm;k++)st.push(big+k);hc.className='strategy-card';hc.innerHTML=`<h4 style="color:#1e40af;">🧠 العدّ التصاعدي</h4><p style="margin:4px 0;font-size:0.9rem;font-weight:700;">نضع <span class="math-expr">${big}</span> في الرأس ونعدّ:<br><span class="math-expr" style="color:#1d4ed8;">${st.length?st.join(' → '):big}</span></p>`;}
+  else{const st=[];for(let k=1;k<=mathOpB;k++)st.push(mathOpA-k);hc.className='strategy-card';hc.innerHTML=`<h4 style="color:#be123c;">🦘 العدّ التنازلي</h4><p style="margin:4px 0;font-size:0.9rem;font-weight:700;">نرجع للخلف من <span class="math-expr">${mathOpA}</span>:<br><span class="math-expr" style="color:#e11d48;">${st.length?st.join(' → '):mathOpA}</span></p>`;}
+  document.getElementById('mathOpNumberLineSvg').innerHTML=mathBuildNumberLineSVG(mathOpA,mathOpSign,mathOpB);
+}
+function mathBuildNumberLineSVG(a,sign,b){const res=sign==='+'?a+b:a-b,xFor=n=>24+n*32.6,yLine=68;let svg=`<svg viewBox="0 0 700 105" width="100%" style="display:block;direction:ltr;"><line x1="16" y1="${yLine}" x2="686" y2="${yLine}" stroke="#334155" stroke-width="2.5"/>`;for(let i=0;i<=20;i++){const x=xFor(i),sp=(i===10||i===20),isS=(i===a),isE=(i===res);svg+=`<line x1="${x}" y1="${yLine-6}" x2="${x}" y2="${yLine+6}" stroke="${sp?'#059669':'#475569'}" stroke-width="${sp?2.5:1.5}"/>`;if(isS||isE)svg+=`<circle cx="${x}" cy="${yLine}" r="6" fill="${isE?'#d97706':'#1d4ed8'}"/>`;svg+=`<text x="${x}" y="${yLine+24}" text-anchor="middle" font-size="${sp||isE?14:12}" font-weight="${sp||isE?'900':'700'}" fill="${isE?'#b45309':sp?'#059669':'#1e293b'}" font-family="Segoe UI, Arial">${i}</text>`;}const jc=sign==='+'?'#10b981':'#e11d48';for(let s=0;s<b;s++){const f=sign==='+'?(a+s):(a-s),t=sign==='+'?(f+1):(f-1),x1=xFor(f),x2=xFor(t);svg+=`<path d="M ${x1} ${yLine-8} Q ${(x1+x2)/2} ${yLine-34} ${x2} ${yLine-8}" fill="none" stroke="${jc}" stroke-width="2.4"/>`;}if(b>0)svg+=`<text x="${(xFor(a)+xFor(res))/2}" y="20" text-anchor="middle" font-size="14" font-weight="900" fill="${jc}" font-family="Segoe UI, Arial">${sign}${b}</text>`;return svg+`</svg>`;}
+
+function mathSwitchGame(id,btn){mathGame=id;document.querySelectorAll('#math-tab-games .game-card-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');mathRenderGame();}
+function mathRenderGame(){if(mathGame==='friends10')mathGameFriends10();else if(mathGame==='blocks')mathGameBlocks();else if(mathGame==='frog')mathGameFrog();else if(mathGame==='symbols')mathGameSymbols();else mathGameWordProb();}
+function mathGameFriends10(){const t=Math.random()>0.4?10:20,g=t===10?Math.floor(Math.random()*9)+1:Math.floor(Math.random()*9)+11,need=t-g,ch=Array.from(new Set([need,Math.max(1,need+1),Math.max(0,need-1),need+2])).slice(0,4).sort((a,b)=>a-b);let cells='';for(let i=1;i<=t;i++)cells+=`<div class="tf-cell" style="height:36px;">${i<=g?'<div class="counter-dot dot-ten"></div>':'<span style="color:#cbd5e1;font-weight:900;">?</span>'}</div>`;document.getElementById('mathGameStage').innerHTML=`<div style="text-align:center;"><h3 style="margin-top:0;color:#4c1d95;">🤝 كم قريصة تنقصنا لنصل إلى <span class="math-expr" style="color:#059669;">${t}</span>؟</h3><div style="font-size:1.6rem;font-weight:900;"><span class="math-expr">${g} + ? = ${t}</span></div><div style="max-width:420px;margin:10px auto;background:#f8fafc;padding:10px;border-radius:14px;border:2px solid #cbd5e1;"><div class="ten-frame-grid">${cells}</div></div><div class="game-options-row" style="direction:ltr;">${ch.map(c=>`<button class="big-choice-btn" onclick="mathCheckAns(${c===need},this,'mF10Fb','${g} + ${need} = ${t}')">${c}</button>`).join('')}</div><div class="feedback-banner" id="mF10Fb"></div><button class="tool-btn" onclick="mathGameFriends10()">تحدٍ جديد ⬅️</button></div>`;}
+function mathGameBlocks(){const ans=Math.floor(Math.random()*10)+11,tens=Math.floor(ans/10),units=ans%10,fl=units>0&&units!==tens?parseInt(`${units}${tens}`,10):ans+2,ch=Array.from(new Set([ans,fl,Math.max(10,ans-1),units])).slice(0,4).sort((a,b)=>a-b);document.getElementById('mathGameStage').innerHTML=`<div style="text-align:center;"><h3 style="margin-top:0;color:#4c1d95;">🧱 اقرأ العدد: عمود العشرات (يساراً 🟢) ومربعات الوحدات (يميناً 🔵)</h3><div class="blocks-stage" style="max-width:420px;margin:10px auto;"><div style="display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="display:flex;gap:8px;">${Array(tens).fill(`<div class="ten-bar-col">${Array(10).fill('<div class="ten-bar-cell"></div>').join('')}</div>`).join('')}</div><span style="font-size:0.78rem;font-weight:800;color:#047857;direction:rtl;">العشرات (${tens})</span></div>${units>0?`<div style="display:flex;flex-direction:column;align-items:center;gap:4px;"><div class="unit-sq-grid">${Array(units).fill('<div class="unit-sq"></div>').join('')}</div><span style="font-size:0.78rem;font-weight:800;color:#1d4ed8;direction:rtl;">الوحدات (${units})</span></div>`:''}</div><div class="game-options-row" style="direction:ltr;">${ch.map(c=>`<button class="big-choice-btn" onclick="mathCheckAns(${c===ans},this,'mBlkFb','${MATH_WORDS[ans]} (${ans})')">${c}</button>`).join('')}</div><div class="feedback-banner" id="mBlkFb"></div><button class="tool-btn" onclick="mathGameBlocks()">سؤال جديد ⬅️</button></div>`;}
+function mathGameFrog(){const isP=Math.random()>0.45,a=isP?Math.floor(Math.random()*12)+2:Math.floor(Math.random()*10)+8,b=isP?Math.floor(Math.random()*Math.min(6,20-a))+1:Math.floor(Math.random()*Math.min(6,a))+1,s=isP?'+':'-',ans=isP?a+b:a-b,ch=Array.from(new Set([ans,ans+1,Math.max(0,ans-1),ans+2])).slice(0,4).sort((x,y)=>x-y);document.getElementById('mathGameStage').innerHTML=`<div style="text-align:center;"><h3 style="margin-top:0;color:#4c1d95;">🐸 قفزات الضفدع:</h3><div style="font-size:1.8rem;font-weight:900;"><span class="math-expr">${a} ${s} ${b} = ?</span></div><div style="max-width:720px;margin:10px auto;">${mathBuildNumberLineSVG(a,s,b)}</div><div class="game-options-row" style="direction:ltr;">${ch.map(c=>`<button class="big-choice-btn" onclick="mathCheckAns(${c===ans},this,'mFrgFb','${a} ${s} ${b} = ${ans}')">${c}</button>`).join('')}</div><div class="feedback-banner" id="mFrgFb"></div><button class="tool-btn" onclick="mathGameFrog()">قفزة جديدة ⬅️</button></div>`;}
+const MATH_SYM_T=[{e:'6 ◯ 4 = 10',a:'+',o:['+','-'],h:'العدد كبر!'},{e:'9 ◯ 3 = 6',a:'-',o:['+','-'],h:'العدد صغر!'},{e:'14 ◯ 19',a:'<',o:['<','>','='],h:'14 أصغر من 19!'},{e:'18 ◯ 11',a:'>',o:['<','>','='],h:'18 أكبر من 11!'}];let mSymIdx=0;
+function mathGameSymbols(){const q=MATH_SYM_T[mSymIdx%MATH_SYM_T.length];document.getElementById('mathGameStage').innerHTML=`<div style="text-align:center;"><h3 style="margin-top:0;color:#4c1d95;">⚖️ اختر الرمز الصحيح:</h3><div style="font-size:2.5rem;font-weight:900;margin:14px 0;color:#1e3a8a;"><span class="math-expr">${q.e}</span></div><div class="game-options-row" style="direction:ltr;">${q.o.map(o=>`<button class="big-choice-btn" onclick="mathCheckAns('${o}'==='${q.a}',this,'mSymFb','${q.h}')">${o}</button>`).join('')}</div><div class="feedback-banner" id="mSymFb"></div><button class="tool-btn" onclick="mSymIdx++;mathGameSymbols();">التالي ⬅️</button></div>`;}
+const MATH_WP=[{t:'في محفظة سلمى 6 أقلام، أضافت لها أمها 5 أقلام. كم قلماً صار عندها؟',eq:'6 + 5 = 11',a:11,o:[1,10,11,12],em:'✏️'},{t:'تملك هديل 5 خشيبات أعطت لأخيها 3 خشيبات. كم بقي عندها؟',eq:'5 - 3 = 2',a:2,o:[2,3,8,1],em:'🪵'}];let mWpIdx=0;
+function mathGameWordProb(){const w=MATH_WP[mWpIdx%MATH_WP.length];document.getElementById('mathGameStage').innerHTML=`<div style="text-align:center;"><h3 style="margin-top:0;color:#4c1d95;">📖 مسألة من الحياة اليومية:</h3><div style="font-size:3.4rem;">${w.em}</div><div style="background:#f8fafc;border:2px solid #cbd5e1;border-radius:16px;padding:12px;max-width:540px;margin:10px auto;font-weight:800;">${w.t}</div><button class="speak-btn" onclick="speakArabic('${w.t}')">🔊 استمع</button><div class="game-options-row" style="direction:ltr;">${w.o.map(o=>`<button class="big-choice-btn" onclick="mathCheckAns(${o===w.a},this,'mWpFb','${w.eq}')">${o}</button>`).join('')}</div><div class="feedback-banner" id="mWpFb"></div><button class="tool-btn" onclick="mWpIdx++;mathGameWordProb();">التالي ⬅️</button></div>`;}
+function mathCheckAns(ok,btn,fbId,msg){const fb=document.getElementById(fbId);if(ok){btn.classList.add('correct');fb.className='feedback-banner ok';fb.innerHTML=`🌟 أحسنتِ! <span class="math-expr">${msg}</span> (+1 نجمة)`;addStars(1);playSuccess();}else{btn.classList.add('wrong');fb.className='feedback-banner err';fb.textContent='🤔 حاولي مجدداً!';playError();}}
+
+function mathRenderMentalTables(){let f10=`<thead><tr><th>العدد</th><th>المتمم إلى 10</th><th>الطرح المقابل</th></tr></thead><tbody>`;for(let i=1;i<=9;i++)f10+=`<tr><td class="mm-cell" onclick="mathSpeakNumber(${i})">${i}</td><td class="mm-cell" style="color:#059669;" onclick="speakArabic('${MATH_WORDS[i]} زائد ${MATH_WORDS[10-i]} يساوي عشرة')">${i} + ${10-i} = 10</td><td class="mm-cell" style="color:#e11d48;" onclick="speakArabic('عشرة ناقص ${MATH_WORDS[i]} يساوي ${MATH_WORDS[10-i]}')">10 - ${i} = ${10-i}</td></tr>`;document.getElementById('mathFriends10Table').innerHTML=f10+'</tbody>';let dbl=`<thead><tr><th>العدد</th><th>الضعف</th><th>نصف الزوجي</th></tr></thead><tbody>`;for(let i=1;i<=10;i++)dbl+=`<tr><td class="mm-cell" onclick="mathSpeakNumber(${i})">${i}</td><td class="mm-cell" style="color:#1d4ed8;" onclick="speakArabic('ضعف ${MATH_WORDS[i]} هو ${MATH_WORDS[i*2]}')">${i} + ${i} = ${i*2}</td><td class="mm-cell" style="color:#7c3aed;" onclick="speakArabic('نصف ${MATH_WORDS[i*2]} هو ${MATH_WORDS[i]}')">نصف ${i*2} ← ${i}</td></tr>`;document.getElementById('mathDoublesTable').innerHTML=dbl+'</tbody>';}
+function mathSpotlightCell(){const c=document.querySelectorAll('#math-tab-mental .mm-cell');c.forEach(x=>x.classList.remove('spotlight'));c[Math.floor(Math.random()*c.length)].classList.add('spotlight');playTone(600,0.14);}
+function mathClearSpotlight(){document.querySelectorAll('#math-tab-mental .mm-cell').forEach(x=>x.classList.remove('spotlight'));}
+
+function mathSetPrintMode(mode,btn){mathPrintMode=mode;['mathMpSingle','mathMpU1','mathMpU2','mathMpOps','mathMpAll'].forEach(id=>document.getElementById(id).classList.remove('active'));if(btn)btn.classList.add('active');document.getElementById('mathPrintPickerWrap').style.display=(mode==='single')?'block':'none';mathRenderPrintable();}
+function mathBuildWritingSVG(n){const str=String(n),cols=[85,215,345,475,605];let svg=`<svg viewBox="0 0 700 156" width="100%" style="display:block;direction:ltr;">`;[0,1].forEach(rowIdx=>{const yOff=rowIdx*78,topL=yOff+12,midL=yOff+32,baseL=yOff+54;svg+=`<line x1="12" y1="${topL}" x2="688" y2="${topL}" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5,4"/><line x1="12" y1="${midL}" x2="688" y2="${midL}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,4"/><line x1="12" y1="${baseL}" x2="688" y2="${baseL}" stroke="#2563eb" stroke-width="2.2"/>`;cols.forEach((cx,cIdx)=>{if(rowIdx===0||cIdx<2)svg+=`<text x="${cx}" y="${baseL}" text-anchor="middle" font-size="44" font-weight="900" fill="#94a3b8" fill-opacity="0.38" font-family="Segoe UI, Arial">${str}</text>`;const h=DIGIT_START[parseInt(str[0],10)]||{dx:0,dy:-24},sx=str.length===2?-12:0;svg+=`<circle cx="${cx+sx+h.dx}" cy="${baseL-16+h.dy*0.65}" r="3.4" fill="#e11d48"/>`;});});return svg+`</svg>`;}
+function mathBuildPrintBlocksSVG(n){const tens=Math.floor(n/10),units=n%10;let els='';for(let t=0;t<tens;t++){const bx=14+t*28;for(let r=0;r<10;r++)els+=`<rect x="${bx}" y="${8+r*11}" width="20" height="11" fill="#bbf7d0" stroke="#059669" stroke-width="1.3"/>`;}const uX=tens>0?(14+tens*28+26):20;for(let u=0;u<units;u++){const col=u%3,row=Math.floor(u/3);els+=`<rect x="${uX+col*24}" y="${86-row*24}" width="18" height="18" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>`;}return `<svg viewBox="0 0 210 124" width="195" style="display:block;margin:0 auto;direction:ltr;">${els}</svg>`;}
+function mathBuildTenFrameSVG(count,color='#2563eb',crossed=0){let cells='';for(let r=0;r<2;r++)for(let c=0;c<5;c++){const idx=r*5+c+1,x=6+c*32,y=6+r*26;cells+=`<rect x="${x}" y="${y}" width="28" height="22" rx="5" fill="#fff" stroke="#64748b" stroke-width="1.4"/>`;if(idx<=count){cells+=`<circle cx="${x+14}" cy="${y+11}" r="7.5" fill="${color}" fill-opacity="0.22" stroke="${color}" stroke-width="1.8"/>`;if(crossed>0&&idx>count-crossed)cells+=`<line x1="${x+7}" y1="${y+4}" x2="${x+21}" y2="${y+18}" stroke="#e11d48" stroke-width="2.4"/><line x1="${x+21}" y1="${y+4}" x2="${x+7}" y2="${y+18}" stroke="#e11d48" stroke-width="2.4"/>`;}}return `<svg viewBox="0 0 172 60" width="168" style="display:block;margin:0 auto;">${cells}</svg>`;}
+
+function mathBuildNumberSheet(n){
+  const ac=n===10?'#059669':n===20?'#d97706':n>10?'#0f766e':'#1e40af',tens=Math.floor(n/10),units=n%10;
+  const vis=n<10?`<div class="ws-box-title" style="color:${ac};"><span>🎨 2. لوّن القريصات بعدد (<span class="math-expr">${n}</span>):</span></div>${mathBuildTenFrameSVG(n,ac,0)}<div style="font-size:0.78rem;text-align:center;font-weight:700;color:#475569;margin-top:4px;">${n===0?'صندوق فارغ = 0':'عدّ ثم لوّن!'}</div>`:`<div class="ws-box-title" style="color:${ac};"><span>🧱 2. عمود العشرات (يساراً 🟢) والوحدات (يميناً 🔵):</span></div><div style="display:flex;align-items:center;justify-content:space-around;gap:8px;">${mathBuildPrintBlocksSVG(n)}<table style="border-collapse:collapse;direction:ltr;text-align:center;"><tr><th style="border:1.8px solid #334155;padding:3px 10px;font-size:0.8rem;background:#ecfdf5;">ع</th><th style="border:1.8px solid #334155;padding:3px 10px;font-size:0.8rem;background:#eff6ff;">و</th></tr><tr><td style="border:1.8px solid #334155;height:32px;font-size:1.35rem;font-weight:900;color:#059669;">${tens}</td><td style="border:1.8px solid #334155;font-size:1.35rem;font-weight:900;color:#1d4ed8;">${units}</td></tr></table></div>`;
+  let act3='';
+  if(n===0)act3=`<div class="ws-box-title"><span>✂️ 3. أحط الصحن الفارغ (0) واشطب الزائد (×):</span></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;padding:8px;"><div style="border:2px dashed #64748b;border-radius:12px;padding:10px;">🍎 🍎</div><div style="border:2px dashed #059669;border-radius:12px;padding:10px;font-weight:800;">(فارغ = 0)</div><div style="border:2px dashed #64748b;border-radius:12px;padding:10px;">⭐ ⭐ ⭐</div></div>`;
+  else if(n<=10)act3=`<div class="ws-box-title"><span>🌸 3. لوّن الأزهار بلونين وأكمل التفكيك:</span></div><div style="text-align:center;font-size:1.45rem;letter-spacing:3px;margin-bottom:6px;">${Array(n).fill('✿').join(' ')}</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:1.25rem;font-weight:900;" class="math-expr"><div style="border:1.5px solid #cbd5e1;border-radius:8px;padding:5px;">${Math.max(0,n-1)} + ... = ${n}</div><div style="border:1.5px solid #cbd5e1;border-radius:8px;padding:5px;">${Math.floor(n/2)} + ... = ${n}</div><div style="border:1.5px solid #cbd5e1;border-radius:8px;padding:5px;">${Math.max(0,n-2)} + ... = ${n}</div></div>`;
+  else act3=`<div class="ws-box-title"><span>🧩 3. أكمل الكتابة الجمعية والطرح للعدد (<span class="math-expr">${n}</span>):</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;font-size:1.25rem;font-weight:900;" class="math-expr"><div style="border:1.8px solid #059669;border-radius:10px;padding:8px;background:#f0fdf4;">${n<20?`10 + ${units} = .....`:'10 + 10 = .....'}</div><div style="border:1.8px solid #1d4ed8;border-radius:10px;padding:8px;background:#eff6ff;">${n} - ${units>0?units:10} = .....</div></div>`;
+  const op1=n<=10?`${n} + 0 = ....`:`${n} - 1 = ....`,op2=n<=10?`${n} + ${Math.min(2,10-n)} = ....`:`10 + ${units} = ....`,op3=n>=2?`${n} - 2 = ....`:`${n} + 1 = ....`;
+  return `<div class="a4-sheet"><div><div class="sheet-header" style="border-color:${ac};"><div><div class="sheet-title" style="color:${ac};">🔢 بطاقة العدد (<span class="math-expr">${n}</span>): ${MATH_WORDS[n]}</div><div style="font-size:0.75rem;color:#475569;font-weight:700;">${n<=10?'المقطع 01':'المقطع 02'} — السنة الأولى ابتدائي</div></div><div style="font-weight:800;color:${ac};">☆☆☆☆☆</div></div><div style="display:grid;grid-template-columns:0.78fr 1.22fr;gap:10px;margin-bottom:8px;"><div class="ws-box" style="margin:0;text-align:center;border-color:${ac};"><div class="ws-box-title" style="color:${ac};"><span>🖍️ 1. لوّن العدد:</span></div><div class="hollow-num" style="-webkit-text-stroke:2.8px ${ac};">${n}</div><div style="font-size:1.15rem;font-weight:900;margin-top:4px;">${MATH_WORDS[n]}</div></div><div class="ws-box" style="margin:0;border-color:${ac};">${vis}</div></div><div class="ws-box" style="border-color:#2563eb;"><div class="ws-box-title" style="color:#1e40af;"><span>✍️ 2. قسم الخط: أخطّط ثم أكتب العدد (<span class="math-expr">${n}</span>) (🔴 نقطة البداية):</span><span>يسار ← يمين</span></div>${mathBuildWritingSVG(n)}</div><div class="ws-box">${act3}</div><div class="ws-box" style="margin:0;"><div class="ws-box-title"><span>⚡ 4. تدريب الجمع والطرح:</span></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:1.35rem;font-weight:900;padding:4px 0;" class="math-expr"><div>${op1}</div><div>${op2}</div><div>${op3}</div></div></div></div><div class="ws-footer"><span>الاسم: ....................................</span><span>${AUTHOR_CREDIT}</span></div></div>`;
+}
+function mathBuildCover(){return `<div class="a4-sheet" style="justify-content:center;text-align:center;border:3px double #065f46;"><div style="border:2px dashed #1e40af;border-radius:20px;padding:16px 14px;"><div style="font-size:1rem;font-weight:800;color:#065f46;">الجمهورية الجزائرية الديمقراطية الشعبية — التعليم الابتدائي (س1)</div><h1 style="font-size:2.2rem;color:#1e40af;margin:8px 0 4px;">🧮 كُرّاس البطل الصغير في الرياضيات</h1><h2 style="font-size:1.2rem;color:#e11d48;margin:0 0 10px;">الأعداد (0 إلى 20) وعمليتا الجمع والطرح</h2><div style="background:#f8fafc;border:2px solid #1e40af;border-radius:16px;padding:12px 16px;max-width:480px;margin:10px auto;text-align:right;font-weight:800;"><div style="margin-bottom:6px;color:#1e40af;border-bottom:1.5px dashed #cbd5e1;padding-bottom:6px;">✍️ ${AUTHOR_CREDIT}</div><div style="margin-bottom:6px;">👤 اسم التلميذ(ة): ....................................................</div><div>🏫 المدرسة / القسم: .................................................</div></div><h3 style="color:#1e40af;margin:12px 0 8px;">🎨 خريطة الأعداد (0–20):</h3><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;max-width:560px;margin:0 auto;direction:ltr;">${Array.from({length:21},(_,i)=>`<div style="border:2px solid ${i===10?'#059669':i===20?'#d97706':'#1e40af'};border-radius:12px;padding:5px 2px;font-size:1.6rem;font-weight:900;color:#fff;-webkit-text-stroke:1.8px ${i===10?'#059669':i===20?'#d97706':'#1e40af'};paint-order:stroke fill;">${i}</div>`).join('')}</div></div></div>`;}
+function mathBuildOpsSheets(){return `<div class="a4-sheet"><div><div class="sheet-header" style="border-color:#059669;"><div class="sheet-title" style="color:#065f46;">➕ ورقة أبطال الجمع (المرور للعشرة + الشريط العددي)</div><div>☆☆☆☆☆</div></div><div class="ws-box"><div class="ws-box-title"><span>🌟 1. استراتيجية المرور إلى العشرة:</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;"><div style="border:2px solid #10b981;border-radius:10px;padding:10px;background:#ecfdf5;"><div class="math-expr" style="font-size:1.35rem;">8 + 5 = 10 + .... = ....</div></div><div style="border:2px solid #10b981;border-radius:10px;padding:10px;background:#ecfdf5;"><div class="math-expr" style="font-size:1.35rem;">9 + 4 = 10 + .... = ....</div></div></div></div><div class="ws-box" style="margin:0;"><div class="ws-box-title"><span>🦘 2. اقفز للأمام على الشريط العددي:</span></div>${mathBuildNumberLineSVG(12,'+',4)}<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:1.3rem;font-weight:900;margin-top:8px;" class="math-expr"><div>12 + 4 = ....</div><div>10 + 7 = ....</div><div>11 + 6 = ....</div><div>15 + 5 = ....</div></div></div></div><div class="ws-footer"><span>في الجمع (+) نزيد!</span><span>${AUTHOR_CREDIT}</span></div></div><div class="a4-sheet"><div><div class="sheet-header" style="border-color:#e11d48;"><div class="sheet-title" style="color:#be123c;">➖ ورقة أبطال الطرح (الشطب × + القفز للخلف)</div><div>☆☆☆☆☆</div></div><div class="ws-box"><div class="ws-box-title"><span>✂️ 1. اشطب بالقلم الأحمر (×) واكتب الباقي:</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;"><div style="border:1.5px dashed #e11d48;border-radius:10px;padding:8px;"><div class="math-expr" style="font-size:1.4rem;margin-bottom:4px;">8 - 3 = ......</div>${mathBuildTenFrameSVG(8,'#2563eb',3)}</div><div style="border:1.5px dashed #e11d48;border-radius:10px;padding:8px;"><div class="math-expr" style="font-size:1.4rem;margin-bottom:4px;">10 - 4 = ......</div>${mathBuildTenFrameSVG(10,'#059669',4)}</div></div></div><div class="ws-box" style="margin:0;"><div class="ws-box-title"><span>🦘 2. اقفز للخلف على الشريط العددي:</span></div>${mathBuildNumberLineSVG(16,'-',4)}<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:1.3rem;font-weight:900;margin-top:8px;" class="math-expr"><div>16 - 4 = ....</div><div>18 - 5 = ....</div><div>14 - 10 = ....</div><div>20 - 5 = ....</div></div></div></div><div class="ws-footer"><span>في الطرح (-) نشطب!</span><span>${AUTHOR_CREDIT}</span></div></div><div class="a4-sheet" style="justify-content:center;"><div style="border:4px double #d97706;border-radius:22px;padding:24px;text-align:center;background:#fffbeb;"><div style="font-size:1.8rem;font-weight:900;color:#92400e;">🏆 شهادة عبقري الرياضيات الصغير</div><div style="font-size:3.2rem;margin:10px 0;">🏆 🧮 ⭐</div><p style="font-size:1.15rem;font-weight:800;">نُهنّئ البطل(ة): ............................................. على إتقان الأعداد (0–20) والجمع والطرح!</p><div style="margin-top:16px;font-weight:800;color:#1e40af;">${AUTHOR_CREDIT}</div></div></div>`;}
+function mathRenderPrintable(){const area=document.getElementById('mathPrintableArea');if(mathPrintMode==='single'){area.innerHTML=mathBuildNumberSheet(mathNum);return;}let html=mathBuildCover();if(mathPrintMode==='u1'){for(let i=0;i<=10;i++)html+=mathBuildNumberSheet(i);}else if(mathPrintMode==='u2'){for(let i=11;i<=20;i++)html+=mathBuildNumberSheet(i);}else if(mathPrintMode==='ops'){html=mathBuildOpsSheets();}else{for(let i=0;i<=20;i++)html+=mathBuildNumberSheet(i);html+=mathBuildOpsSheets();}area.innerHTML=html;}
+
+// ==================== 4. INITIALIZATION ====================
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('starCount').textContent = stars;
+  renderPortal();
+
+  // Arabic App Init
+  arRenderHomeGrid();
+  arInitFoussaCanvas();
+  arRenderRoutineTable();
+  arRenderGame();
+  arRenderPrintableArea();
+
+  // Math App Init
+  mathRenderRibbon('mathNumberRibbon');
+  mathRenderRibbon('mathPrintNumberRibbon');
+  mathSelectNumber(14);
+  mathRenderOpLab();
+  mathRenderGame();
+  mathRenderMentalTables();
+  mathRenderPrintable();
+});
+</script>
+</body>
+</html>
