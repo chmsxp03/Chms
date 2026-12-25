@@ -111,105 +111,40 @@
     .tool-btn { background: #f1f5f9; border: 2px solid var(--border); border-radius: 10px; padding: 7px 12px; font-family: inherit; font-weight: 800; font-size: 0.84rem; cursor: pointer; color: var(--text); }
     .tool-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* ==================== ARABIC APP-STYLE HOME GRID (مربعات الحروف) ==================== */
+    /* ==================== ARABIC APP-STYLE HOME GRID ==================== */
     .unit-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; justify-content: center; }
     .filter-chip { background: #fff; border: 2px solid var(--border); padding: 7px 14px; border-radius: 999px; font-family: inherit; font-weight: 800; font-size: 0.86rem; cursor: pointer; color: var(--text); }
     .filter-chip.active { background: var(--secondary); color: #fff; border-color: var(--secondary); }
 
-    .letters-home-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 14px;
-    }
-    @media (max-width: 520px) {
-      .letters-home-grid { grid-template-columns: repeat(2, 1fr); gap: 11px; }
-    }
+    .letters-home-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+    @media (max-width: 520px) { .letters-home-grid { grid-template-columns: repeat(2, 1fr); gap: 11px; } }
 
     .letter-tile-card {
-      background: #fff;
-      border-radius: 22px;
-      border: 2.5px solid var(--border);
-      padding: 14px 10px;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      background: #fff; border-radius: 22px; border: 2.5px solid var(--border); padding: 14px 10px;
+      text-align: center; cursor: pointer; box-shadow: var(--shadow); position: relative; overflow: hidden; transition: transform 0.16s ease;
     }
-    .letter-tile-card:hover, .letter-tile-card:active {
-      transform: translateY(-3px) scale(1.01);
-      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
-    }
-    .tile-top-strip {
-      position: absolute; top: 0; left: 0; right: 0; height: 7px;
-    }
-    .tile-unit-pill {
-      display: inline-block; font-size: 0.7rem; font-weight: 800;
-      padding: 2px 9px; border-radius: 999px; margin-top: 4px;
-    }
-    .tile-big-char {
-      font-size: 4.1rem; font-weight: 900; line-height: 1.15; margin: 4px 0;
-    }
+    .letter-tile-card:hover, .letter-tile-card:active { transform: translateY(-3px) scale(1.01); }
+    .tile-top-strip { position: absolute; top: 0; left: 0; right: 0; height: 7px; }
+    .tile-unit-pill { display: inline-block; font-size: 0.7rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; margin-top: 4px; }
+    .tile-big-char { font-size: 4.1rem; font-weight: 900; line-height: 1.15; margin: 4px 0; }
     .tile-name { font-size: 0.96rem; font-weight: 900; color: #0f172a; }
     .tile-keyword { font-size: 0.84rem; font-weight: 700; color: var(--muted); margin-top: 2px; }
 
     /* ==================== DEDICATED SINGLE-LETTER APP VIEW ==================== */
-    .letter-app-shell {
-      background: #fff;
-      border-radius: 24px;
-      border: 2px solid var(--border);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
+    .letter-app-shell { background: #fff; border-radius: 24px; border: 2px solid var(--border); box-shadow: var(--shadow); overflow: hidden; }
+    .letter-app-topbar { background: var(--letter-bg); border-bottom: 2.5px solid var(--letter-color); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .back-grid-btn { background: #fff; border: 2px solid var(--letter-color); color: var(--letter-color); border-radius: 12px; padding: 7px 14px; font-family: inherit; font-weight: 900; font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .letter-app-title { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; font-weight: 900; color: var(--letter-color); }
 
-    .letter-app-topbar {
-      background: var(--letter-bg);
-      border-bottom: 2.5px solid var(--letter-color);
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .back-grid-btn {
-      background: #fff; border: 2px solid var(--letter-color); color: var(--letter-color);
-      border-radius: 12px; padding: 7px 14px; font-family: inherit; font-weight: 900; font-size: 0.9rem;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-    }
-    .letter-app-title {
-      display: flex; align-items: center; gap: 10px; font-size: 1.2rem; font-weight: 900; color: var(--letter-color);
-    }
-
-    /* Mobile-App Segmented Tabs inside Letter View */
-    .letter-inner-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      background: #f8fafc;
-      border-bottom: 2px solid var(--border);
-      padding: 6px;
-      gap: 6px;
-    }
-    @media (max-width: 640px) {
-      .letter-inner-tabs { grid-template-columns: repeat(2, 1fr); }
-    }
-    .l-tab-btn {
-      background: transparent; border: 2px solid transparent; border-radius: 14px;
-      padding: 10px 6px; font-family: inherit; font-size: 0.88rem; font-weight: 800;
-      color: var(--muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
-      transition: all 0.16s ease;
-    }
+    .letter-inner-tabs { display: grid; grid-template-columns: repeat(4, 1fr); background: #f8fafc; border-bottom: 2px solid var(--border); padding: 6px; gap: 6px; }
+    @media (max-width: 640px) { .letter-inner-tabs { grid-template-columns: repeat(2, 1fr); } }
+    .l-tab-btn { background: transparent; border: 2px solid transparent; border-radius: 14px; padding: 10px 6px; font-family: inherit; font-size: 0.88rem; font-weight: 800; color: var(--muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
     .l-tab-btn span.ico { font-size: 1.35rem; line-height: 1.1; }
-    .l-tab-btn.active {
-      background: #fff; color: var(--letter-color); border-color: var(--letter-color);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-    }
+    .l-tab-btn.active { background: #fff; color: var(--letter-color); border-color: var(--letter-color); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); }
 
     .letter-tab-body { padding: 16px; display: none; animation: fadeIn 0.2s ease; }
     .letter-tab-body.active { display: block; }
 
-    /* Studio inner layout */
     .studio-grid { display: grid; grid-template-columns: 1fr 1.45fr; gap: 16px; }
     @media (max-width: 920px) { .studio-grid { grid-template-columns: 1fr; } }
 
@@ -247,17 +182,10 @@
     .pos-form { font-size: 2.1rem; font-weight: 900; color: var(--letter-color); line-height: 1.2; }
     .pos-example { font-size: 1.15rem; font-weight: 800; }
 
-    /* Writing Tab (14 States!) */
-    .writing-states-bar {
-      display: flex; flex-direction: column; gap: 8px; background: #f8fafc;
-      border: 1.5px solid var(--border); border-radius: 16px; padding: 12px; margin-bottom: 12px;
-    }
+    .writing-states-bar { display: flex; flex-direction: column; gap: 8px; background: #f8fafc; border: 1.5px solid var(--border); border-radius: 16px; padding: 12px; margin-bottom: 12px; }
     .w-group-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .w-group-lbl { font-size: 0.78rem; font-weight: 900; color: var(--muted); min-width: 82px; }
-    .w-state-btn {
-      background: #fff; border: 2px solid var(--border); border-radius: 10px; padding: 5px 12px;
-      font-family: inherit; font-size: 1.15rem; font-weight: 900; cursor: pointer; color: var(--text);
-    }
+    .w-state-btn { background: #fff; border: 2px solid var(--border); border-radius: 10px; padding: 5px 12px; font-family: inherit; font-size: 1.15rem; font-weight: 900; cursor: pointer; color: var(--text); }
     .w-state-btn.active { background: var(--letter-color); color: #fff; border-color: var(--letter-color); }
 
     .writing-tools-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
@@ -267,55 +195,29 @@
     #arFoussaCanvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
     .stamp-badge { position: absolute; top: 14px; left: 14px; background: #dcfce7; color: #166534; border: 2px solid #22c55e; padding: 7px 14px; border-radius: 999px; font-weight: 900; display: none; pointer-events: none; }
 
-    /* ==================== DRAG & DROP TRAINING TAB ==================== */
+    /* Drag & Drop */
     .dnd-sub-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; justify-content: center; }
     .dnd-pill { background: #f1f5f9; border: 2px solid var(--border); border-radius: 12px; padding: 8px 14px; font-family: inherit; font-weight: 800; font-size: 0.88rem; cursor: pointer; }
     .dnd-pill.active { background: var(--purple); color: #fff; border-color: var(--purple); }
-
     .dnd-stage { background: #faf5ff; border: 2px solid #ddd6fe; border-radius: 18px; padding: 16px; }
-    .dnd-bank {
-      display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
-      background: #fff; border: 2px dashed #c4b5fd; border-radius: 16px; padding: 14px; margin: 14px 0; min-height: 76px;
-    }
-    .drag-tile {
-      min-width: 68px; padding: 10px 16px; background: #fff; border: 3px solid var(--letter-color);
-      border-radius: 14px; font-size: 1.75rem; font-weight: 900; color: var(--letter-color);
-      cursor: grab; touch-action: none; user-select: none; text-align: center;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.08); transition: transform 0.12s;
-    }
+    .dnd-bank { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; background: #fff; border: 2px dashed #c4b5fd; border-radius: 16px; padding: 14px; margin: 14px 0; min-height: 76px; }
+    .drag-tile { min-width: 68px; padding: 10px 16px; background: #fff; border: 3px solid var(--letter-color); border-radius: 14px; font-size: 1.75rem; font-weight: 900; color: var(--letter-color); cursor: grab; touch-action: none; user-select: none; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.08); transition: transform 0.12s; }
     .drag-tile.selected-tap { background: #fef08a; border-color: #d97706; transform: scale(1.07); }
     .drag-tile.used { opacity: 0.25; pointer-events: none; border-style: dashed; }
-
-    .dnd-targets-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;
-    }
-    .dnd-target-card {
-      background: #fff; border: 2px solid var(--border); border-radius: 16px; padding: 12px;
-      display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
-    }
+    .dnd-targets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .dnd-target-card { background: #fff; border: 2px solid var(--border); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
     .dnd-pos-lbl { font-size: 0.78rem; font-weight: 800; color: var(--muted); }
     .dnd-word-row { font-size: 1.7rem; font-weight: 900; color: #0f172a; display: flex; align-items: center; justify-content: center; gap: 3px; flex-wrap: wrap; }
-    .drop-zone {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-width: 64px; height: 48px; padding: 0 8px; border: 2.5px dashed #7c3aed;
-      border-radius: 12px; background: #f5f3ff; color: #5b21b6; font-weight: 900; font-size: 1.5rem;
-      transition: all 0.15s;
-    }
+    .drop-zone { display: inline-flex; align-items: center; justify-content: center; min-width: 64px; height: 48px; padding: 0 8px; border: 2.5px dashed #7c3aed; border-radius: 12px; background: #f5f3ff; color: #5b21b6; font-weight: 900; font-size: 1.5rem; transition: all 0.15s; }
     .drop-zone.hover-over { background: #ddd6fe; transform: scale(1.06); }
     .drop-zone.filled { border-style: solid; border-color: #16a34a; background: #dcfce7; color: #166534; }
     .drop-zone.shake { animation: shakeAnim 0.35s ease; border-color: #e11d48; background: #ffe4e6; }
+    @keyframes shakeAnim { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 
-    @keyframes shakeAnim {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
-    }
-
-    /* ==================== GENERAL GAMES, MATH & PRINT STYLES ==================== */
+    /* Shared Games / Math / Routine */
     .main-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 9px; margin-bottom: 16px; }
     .tab-btn { background: var(--card); border: 2px solid var(--border); border-radius: 14px; padding: 11px 10px; font-family: inherit; font-size: 0.92rem; font-weight: 800; color: var(--text); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
     .games-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 16px; }
     .game-card-btn { background: #fff; border: 2px solid var(--border); border-radius: 16px; padding: 12px; text-align: right; font-family: inherit; cursor: pointer; }
     .game-card-btn.active { background: #ede9fe; border-color: var(--purple); }
@@ -345,7 +247,6 @@
     table.routine-table td.cell-syl { font-size: 1.38rem; font-weight: 800; cursor: pointer; }
     table.routine-table td.cell-syl.spotlight { background: #e11d48 !important; color: #fff !important; }
 
-    /* MATH MODULE STYLES */
     .number-ribbon { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; direction: ltr; }
     .num-pill { width: 46px; height: 48px; border-radius: 12px; border: 2px solid var(--border); background: #fff; font-family: 'Segoe UI', Arial, sans-serif; font-size: 1.3rem; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .num-pill.is-zero { border-color: #94a3b8; color: #475569; }
@@ -474,6 +375,10 @@
     <div class="header-controls">
       <button class="toggle-btn home-btn" id="goHomeBtn" onclick="goHomePortal()">🏠 الرئيسية</button>
       <div class="pill-badge">⭐ النجوم: <span id="starCount">0</span></div>
+      <button class="toggle-btn" id="audioBindBtn" onclick="document.getElementById('localAudioPicker').click()" style="background:#dcfce7; color:#166534;">
+        🔊 صوت الحروف: <span id="audioSourceLabel">جاري التحميل...</span>
+      </button>
+      <input type="file" id="localAudioPicker" accept="audio/*,video/*" style="display:none" onchange="handleLocalAudioUpload(this)" />
       <button class="toggle-btn" id="weakModeBtn" onclick="toggleWeakMode()">
         🧩 وضع التلميذ الضعيف: <span id="weakModeLabel">مغلق</span>
       </button>
@@ -502,7 +407,6 @@
 
   <!-- ==================== MODULE 1: ARABIC (MOBILE APP LAYOUT!) ==================== -->
   <div id="module-arabic" class="module-root">
-    <!-- Top App Navigation for Arabic Section -->
     <div class="app-top-nav">
       <button class="app-nav-pill active" id="arNavLettersBtn" onclick="arShowSection('home', this)">🔲 مربعات الحروف (12)</button>
       <button class="app-nav-pill" onclick="arShowSection('games', this)">🎮 ألعاب شاملة</button>
@@ -512,7 +416,6 @@
 
     <!-- VIEW A: HOME GRID OF LETTERS + DEDICATED LETTER PAGE -->
     <section id="ar-sec-home" class="section-panel active">
-      <!-- 1) Grid of 12 Letter Tiles -->
       <div id="arLettersGridView">
         <div class="unit-filters">
           <button class="filter-chip active" onclick="arFilterUnit('all', this)">كل حروف الفصل 1 (12)</button>
@@ -522,7 +425,6 @@
         <div class="letters-home-grid" id="arLettersHomeGrid"></div>
       </div>
 
-      <!-- 2) Dedicated Single-Letter Mastery App Page (Opens on Tile Click!) -->
       <div id="arSingleLetterView" style="display:none;">
         <div class="letter-app-shell">
           <div class="letter-app-topbar">
@@ -534,23 +436,13 @@
             <button class="speak-btn" onclick="arSpeakCurrentLetter()">🔊 استمع للحرف</button>
           </div>
 
-          <!-- Mobile-App Inner Tabs -->
           <div class="letter-inner-tabs">
-            <button class="l-tab-btn active" onclick="arSwitchLetterTab('states', this)">
-              <span class="ico">🎵</span><span>الحالات والإشارات</span>
-            </button>
-            <button class="l-tab-btn" onclick="arSwitchLetterTab('write', this)">
-              <span class="ico">✍️</span><span>الكتابة (14 حالة)</span>
-            </button>
-            <button class="l-tab-btn" onclick="arSwitchLetterTab('drag', this)">
-              <span class="ico">🧩</span><span>اسحب وتدرّب</span>
-            </button>
-            <button class="l-tab-btn" onclick="arSwitchLetterTab('letterprint', this)">
-              <span class="ico">📄</span><span>بطاقة PDF</span>
-            </button>
+            <button class="l-tab-btn active" onclick="arSwitchLetterTab('states', this)"><span class="ico">🎵</span><span>الحالات والإشارات</span></button>
+            <button class="l-tab-btn" onclick="arSwitchLetterTab('write', this)"><span class="ico">✍️</span><span>الكتابة (14 حالة)</span></button>
+            <button class="l-tab-btn" onclick="arSwitchLetterTab('drag', this)"><span class="ico">🧩</span><span>اسحب وتدرّب</span></button>
+            <button class="l-tab-btn" onclick="arSwitchLetterTab('letterprint', this)"><span class="ico">📄</span><span>بطاقة PDF</span></button>
           </div>
 
-          <!-- INNER TAB 1: STATES, GESTURES & POSITIONS -->
           <div id="ar-ltab-states" class="letter-tab-body active">
             <div class="studio-grid">
               <div>
@@ -609,7 +501,6 @@
             </div>
           </div>
 
-          <!-- INNER TAB 2: WRITE LETTER IN ALL 14 STATES (POSITIONS + HARAKAT + MADD + TANWEEN!) -->
           <div id="ar-ltab-write" class="letter-tab-body">
             <div class="writing-states-bar" id="arWritingStatesBar"></div>
             <div class="writing-tools-bar">
@@ -634,7 +525,6 @@
             <div style="font-size:0.82rem; color:var(--muted); margin-top:8px; font-weight:700;" id="arFoussaGuideText"></div>
           </div>
 
-          <!-- INNER TAB 3: DRAG & DROP INTERACTIVE TRAINING -->
           <div id="ar-ltab-drag" class="letter-tab-body">
             <div class="dnd-sub-nav">
               <button class="dnd-pill active" onclick="arSwitchDndMode('positions', this)">1️⃣ اسحب الحرف لموضعه</button>
@@ -644,7 +534,6 @@
             <div class="dnd-stage" id="arDndStage"></div>
           </div>
 
-          <!-- INNER TAB 4: SINGLE LETTER PDF PRINT -->
           <div id="ar-ltab-letterprint" class="letter-tab-body" style="text-align:center;">
             <div style="background:#f8fafc; border:2px dashed #94a3b8; border-radius:18px; padding:20px; max-width:560px; margin:10px auto;">
               <div style="font-size:2.6rem;">🖨️ 📄</div>
@@ -662,7 +551,6 @@
       </div>
     </section>
 
-    <!-- VIEW B: GENERAL ARABIC GAMES -->
     <section id="ar-sec-games" class="section-panel">
       <div class="games-nav">
         <button class="game-card-btn active" onclick="arSwitchGame('phonemic', this)"><h4>1️⃣ أين يسكن الحرف؟</h4><p>الوعي الصوتي (أول / وسط / آخر)</p></button>
@@ -673,7 +561,6 @@
       <div class="game-stage" id="arGameStage"></div>
     </section>
 
-    <!-- VIEW C: QUICK READING ROUTINE -->
     <section id="ar-sec-routine" class="section-panel">
       <div class="card">
         <div class="card-title">
@@ -687,7 +574,6 @@
       </div>
     </section>
 
-    <!-- VIEW D: ARABIC PRINTABLE WORKBOOK -->
     <section id="ar-sec-print" class="section-panel print-panel">
       <div class="print-toolbar">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
@@ -850,8 +736,9 @@
 </div>
 
 <script>
-// ==================== 1. PORTAL & SHARED ENGINE ====================
+// ==================== 1. PORTAL, AUDIO SPRITE (Ha.mp3) & SHARED ENGINE ====================
 const AUTHOR_CREDIT = 'إعداد: شمس الدين سليمان — بلدية سبقاق';
+const HOSTED_AUDIO_URL = 'https://chmsxp03.github.io/Chms/Ha.mp3';
 
 const SUBJECTS_REGISTRY = [
   { id:'arabic', title:'اللغة العربية', subtitle:'تفتح مباشرة بمربعات الحروف الـ 12: الحركات والمدود والتنوين، لوحة كتابة شاملة بـ 14 حالة، وتدريبات السحب والإفلات + كراس 28 صفحة PDF.', icon:'📚', color:'#1d4ed8', bg:'#eff6ff', badge:'متاح ومطوّر ✓', ready:true },
@@ -880,7 +767,130 @@ function playSuccess() { playTone(523.25, 0.11); setTimeout(() => playTone(659.2
 function playError() { playTone(230, 0.16, 'triangle'); setTimeout(() => playTone(185, 0.22, 'triangle'), 130); }
 function addStars(n = 1) { stars += n; localStorage.setItem('dz_unified_stars', String(stars)); document.getElementById('starCount').textContent = stars; }
 
+// ---- 28-Letter Audio Sprite Engine (Ha.mp3) ----
+const VIDEO_ALPHABET = [
+  'أ','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص',
+  'ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','ي'
+];
+const LETTER_NAME_ALIASES = {
+  'حرف الألف':'أ','ألف':'أ','ا':'أ','حرف الباء':'ب','باء':'ب','حرف التاء':'ت','تاء':'ت',
+  'حرف الثاء':'ث','ثاء':'ث','حرف الجيم':'ج','جيم':'ج','حرف الحاء':'ح','حاء':'ح',
+  'حرف الخاء':'خ','خاء':'خ','حرف الدال':'د','دال':'د','حرف الذال':'ذ','ذال':'ذ',
+  'حرف الراء':'ر','راء':'ر','حرف الزاي':'ز','زاي':'ز','حرف السين':'س','سين':'س',
+  'حرف الشين':'ش','شين':'ش','حرف الصاد':'ص','صاد':'ص','حرف الضاد':'ض','ضاد':'ض',
+  'حرف الطاء':'ط','طاء':'ط','حرف الظاء':'ظ','ظاء':'ظ','حرف العين':'ع','عين':'ع',
+  'حرف الغين':'غ','غين':'غ','حرف الفاء':'ف','فاء':'ف','حرف القاف':'ق','قاف':'ق',
+  'حرف الكاف':'ك','كاف':'ك','حرف اللام':'ل','لام':'ل','حرف الميم':'م','ميم':'م',
+  'حرف النون':'ن','نون':'ن','حرف الهاء':'ه','هاء':'ه','هـ':'ه',
+  'حرف الواو':'و','واو':'و','حرف الياء':'ي','ياء':'ي'
+};
+
+const FULL_AUDIO_MAP = {};
+(function buildFull28AudioMap() {
+  VIDEO_ALPHABET.forEach((ch, idx) => {
+    const base = 8 + idx * 3;
+    FULL_AUDIO_MAP[ch] = [base, 2.1];
+    FULL_AUDIO_MAP[ch + 'َ'] = [base + 90, 1.9];
+    FULL_AUDIO_MAP[ch + 'ُ'] = [base + 180, 1.9];
+    if (ch === 'أ') { FULL_AUDIO_MAP['إِ'] = [base + 270, 1.9]; FULL_AUDIO_MAP['أِ'] = [base + 270, 1.9]; }
+    else { FULL_AUDIO_MAP[ch + 'ِ'] = [base + 270, 1.9]; }
+    if (ch === 'أ') { FULL_AUDIO_MAP['آ'] = [base + 360, 2.2]; FULL_AUDIO_MAP['أَا'] = [base + 360, 2.2]; }
+    else { FULL_AUDIO_MAP[ch + 'َا'] = [base + 360, 2.2]; }
+    FULL_AUDIO_MAP[ch + 'ُو'] = [base + 450, 2.2];
+    if (ch === 'أ') { FULL_AUDIO_MAP['إِي'] = [base + 540, 2.2]; FULL_AUDIO_MAP['أِي'] = [base + 540, 2.2]; }
+    else { FULL_AUDIO_MAP[ch + 'ِي'] = [base + 540, 2.2]; }
+  });
+})();
+
+const masterAudio = new Audio();
+masterAudio.preload = 'auto';
+let audioReady = false, audioStopAt = 0, audioStopTimer = null;
+
+masterAudio.addEventListener('timeupdate', () => {
+  if (audioStopAt > 0 && masterAudio.currentTime >= audioStopAt) {
+    masterAudio.pause();
+    audioStopAt = 0;
+  }
+});
+
+function setAudioStatus(ready, label) {
+  audioReady = ready;
+  const el = document.getElementById('audioSourceLabel');
+  if (el) el.textContent = label;
+}
+
+function openAudioDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open('sbq_audio_db', 1);
+    req.onupgradeneeded = () => req.result.createObjectStore('files');
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function initMasterAudio() {
+  openAudioDB().then(db => {
+    const req = db.transaction('files', 'readonly').objectStore('files').get('letters_master');
+    req.onsuccess = () => {
+      if (req.result) {
+        masterAudio.src = URL.createObjectURL(req.result);
+        setAudioStatus(true, 'محفوظ محلياً ✓');
+      } else {
+        masterAudio.src = HOSTED_AUDIO_URL;
+        setAudioStatus(true, 'متصل (Ha.mp3) ✓');
+        masterAudio.onerror = () => setAudioStatus(false, 'اضغط لربط الصوت');
+      }
+    };
+  }).catch(() => {
+    masterAudio.src = HOSTED_AUDIO_URL;
+    setAudioStatus(true, 'متصل (Ha.mp3) ✓');
+  });
+}
+
+function handleLocalAudioUpload(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  masterAudio.src = URL.createObjectURL(file);
+  setAudioStatus(true, 'تم الربط والحفظ ✓');
+  openAudioDB().then(db => {
+    db.transaction('files', 'readwrite').objectStore('files').put(file, 'letters_master');
+  }).catch(() => {});
+  setTimeout(() => playSpriteSegment(8, 2.0), 200);
+}
+
+function playSpriteSegment(startSec, durationSec) {
+  clearTimeout(audioStopTimer);
+  masterAudio.pause();
+  const run = () => {
+    masterAudio.currentTime = startSec;
+    audioStopAt = startSec + durationSec;
+    masterAudio.play().catch(() => {});
+    audioStopTimer = setTimeout(() => { masterAudio.pause(); audioStopAt = 0; }, durationSec * 1000 + 80);
+  };
+  if (masterAudio.readyState >= 1) run();
+  else { masterAudio.addEventListener('loadedmetadata', run, { once: true }); masterAudio.load(); }
+}
+
+function resolveAudioKey(raw) {
+  let t = raw.replace(/ـ/g, '').trim();
+  return LETTER_NAME_ALIASES[t] || t;
+}
+
 function speakArabic(text) {
+  const key = resolveAudioKey(text);
+  if (audioReady && FULL_AUDIO_MAP[key]) {
+    const [st, dur] = FULL_AUDIO_MAP[key];
+    playSpriteSegment(st, dur);
+    return;
+  }
+  if (audioReady && text.includes('،')) {
+    const p1 = resolveAudioKey(text.split('،')[0]);
+    if (FULL_AUDIO_MAP[p1]) {
+      const [st, dur] = FULL_AUDIO_MAP[p1];
+      playSpriteSegment(st, dur);
+      return;
+    }
+  }
   playTone(450, 0.05);
   if (!('speechSynthesis' in window)) return;
   try {
@@ -1128,7 +1138,7 @@ function arRenderGestureSVG(key) {
   return `<svg viewBox="0 0 100 100" width="90" height="90">${face}<circle cx="50" cy="59" r="4.5" fill="#e11d48"/><text x="80" y="65" text-anchor="middle" font-size="16" font-weight="bold" fill="#7c3aed">ـنْ</text></svg>`;
 }
 
-// ==================== WRITING BOARD WITH ALL 14 STATES ====================
+// Writing Board (14 States)
 function arBuildWritingStatesBar() {
   const d = AR_LETTERS[arLetterIdx], ch = d.char;
   const groups = [
@@ -1221,7 +1231,7 @@ function arToggleGuide() { arShowGuide = !arShowGuide; document.getElementById('
 function arClearFoussaCanvas() { arStrokes = []; arRedrawFoussaCanvas(); }
 function arRewardWriting() { addStars(1); playSuccess(); const s = document.getElementById('arWritingStamp'); s.style.display = 'block'; setTimeout(() => { s.style.display = 'none'; }, 2000); }
 
-// ==================== TOUCH + MOUSE DRAG & DROP TRAINING ====================
+// Drag & Drop Training
 let dndSelectedTile = null;
 function arSwitchDndMode(mode, btn) {
   arDndMode = mode;
@@ -1235,14 +1245,11 @@ function arRenderDndActivity() {
   dndSelectedTile = null;
 
   if (arDndMode === 'positions') {
-    // Drag the 4 letter forms into the 4 incomplete word blanks!
     const bankItems = d.positions.map((p, i) => ({ val: p.form, label: p.form, id: 'f' + i })).sort(() => Math.random() - 0.5);
     stage.innerHTML = `
       <div style="text-align:center;">
         <h4 style="margin:0 0 4px; color:#4c1d95;">🧩 اسحب شكل الحرف المناسب إلى مكانه الفارغ في الكلمة (أو انقر على الشكل ثم المربع):</h4>
-        <div class="dnd-bank" id="dndBank">
-          ${bankItems.map(it => `<div class="drag-tile" data-val="${it.val}" data-id="${it.id}">${it.label}</div>`).join('')}
-        </div>
+        <div class="dnd-bank" id="dndBank">${bankItems.map(it => `<div class="drag-tile" data-val="${it.val}" data-id="${it.id}">${it.label}</div>`).join('')}</div>
         <div class="dnd-targets-grid">
           ${d.positions.map(p => `
             <div class="dnd-target-card">
@@ -1259,7 +1266,6 @@ function arRenderDndActivity() {
         <button class="tool-btn" style="margin-top:12px;" onclick="arRenderDndActivity()">🔄 إعادة التدريب</button>
       </div>`;
   } else if (arDndMode === 'train') {
-    // Drag 3 words into Start / Middle / End train cars
     const words = [
       { word: d.positions[0].word, pos: 'start', lbl: '🚂 أول الكلمة' },
       { word: d.positions[1].word, pos: 'mid', lbl: '🚃 وسط الكلمة' },
@@ -1269,9 +1275,7 @@ function arRenderDndActivity() {
     stage.innerHTML = `
       <div style="text-align:center;">
         <h4 style="margin:0 0 4px; color:#4c1d95;">🚂 اسحب كل كلمة إلى عربة القطار المناسبة لموضع حرف (${ch==='ه'?'هـ':ch}):</h4>
-        <div class="dnd-bank" id="dndBank">
-          ${bank.map((w, i) => `<div class="drag-tile" style="font-size:1.4rem;" data-val="${w.pos}" data-word="${w.word}" data-id="w${i}">${w.word}</div>`).join('')}
-        </div>
+        <div class="dnd-bank" id="dndBank">${bank.map((w, i) => `<div class="drag-tile" style="font-size:1.4rem;" data-val="${w.pos}" data-word="${w.word}" data-id="w${i}">${w.word}</div>`).join('')}</div>
         <div class="dnd-targets-grid">
           ${words.map(w => `
             <div class="dnd-target-card" style="background:#f8fafc;">
@@ -1284,7 +1288,6 @@ function arRenderDndActivity() {
         <button class="tool-btn" style="margin-top:12px;" onclick="arRenderDndActivity()">🔄 إعادة التدريب</button>
       </div>`;
   } else {
-    // Drag heard syllable (Haraka / Madd / Tanween) to matching Audio Box!
     const targets = [
       { syl: `${ch}َ`, say: `${ch}َ`, hint: 'فتحة قصيرة' },
       { syl: `${ch}َا`, say: `${ch}َا`, hint: 'مد طويل بالألف' },
@@ -1295,9 +1298,7 @@ function arRenderDndActivity() {
     stage.innerHTML = `
       <div style="text-align:center;">
         <h4 style="margin:0 0 4px; color:#4c1d95;">👂 اضغط 🔊 للاستماع، ثم اسحب المقطع المطابق إلى المربع:</h4>
-        <div class="dnd-bank" id="dndBank">
-          ${bank.map((t, i) => `<div class="drag-tile" data-val="${t.syl}" data-id="s${i}">${t.syl}</div>`).join('')}
-        </div>
+        <div class="dnd-bank" id="dndBank">${bank.map((t, i) => `<div class="drag-tile" data-val="${t.syl}" data-id="s${i}">${t.syl}</div>`).join('')}</div>
         <div class="dnd-targets-grid" style="grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));">
           ${targets.map(t => `
             <div class="dnd-target-card">
@@ -1311,7 +1312,6 @@ function arRenderDndActivity() {
         <button class="tool-btn" style="margin-top:12px;" onclick="arRenderDndActivity()">🔄 إعادة التدريب</button>
       </div>`;
   }
-
   arAttachPointerDragDrop();
 }
 
@@ -1322,100 +1322,65 @@ function arAttachPointerDragDrop() {
   const tryPlace = (tile, zone) => {
     if (!tile || !zone || zone.classList.contains('filled') || tile.classList.contains('used')) return;
     if (zone.dataset.accept === tile.dataset.val) {
-      zone.textContent = tile.textContent;
-      zone.classList.add('filled');
-      tile.classList.add('used');
-      tile.classList.remove('selected-tap');
-      dndSelectedTile = null;
-      playSuccess();
-      if (zone.dataset.word) speakArabic(zone.dataset.word);
-
-      // Check completion
-      const allDone = Array.from(zones).every(z => z.classList.contains('filled'));
-      if (allDone) {
-        const fb = document.getElementById('dndFb');
-        fb.className = 'feedback-banner ok';
-        fb.textContent = '🎉 عمل ممتاز! أتممت التدريب بالكامل بنجاح (+2 نجمة)';
-        addStars(2);
+      zone.textContent = tile.textContent; zone.classList.add('filled');
+      tile.classList.add('used'); tile.classList.remove('selected-tap'); dndSelectedTile = null;
+      playSuccess(); if (zone.dataset.word) speakArabic(zone.dataset.word);
+      if (Array.from(zones).every(z => z.classList.contains('filled'))) {
+        const fb = document.getElementById('dndFb'); fb.className = 'feedback-banner ok';
+        fb.textContent = '🎉 عمل ممتاز! أتممت التدريب بالكامل بنجاح (+2 نجمة)'; addStars(2);
       }
     } else {
-      zone.classList.add('shake');
-      playError();
-      setTimeout(() => zone.classList.remove('shake'), 380);
+      zone.classList.add('shake'); playError(); setTimeout(() => zone.classList.remove('shake'), 380);
     }
   };
 
-  // Tap zone fallback when a tile is tap-selected
-  zones.forEach(z => {
-    z.onclick = () => { if (dndSelectedTile) tryPlace(dndSelectedTile, z); };
-  });
-
-  // Pointer Drag + Tap-to-Select
+  zones.forEach(z => { z.onclick = () => { if (dndSelectedTile) tryPlace(dndSelectedTile, z); }; });
   tiles.forEach(tile => {
     let ghost = null, startX = 0, startY = 0, moved = false;
-
     tile.addEventListener('pointerdown', e => {
       if (tile.classList.contains('used')) return;
-      e.preventDefault();
-      tile.setPointerCapture(e.pointerId);
+      e.preventDefault(); tile.setPointerCapture(e.pointerId);
       startX = e.clientX; startY = e.clientY; moved = false;
 
       const onMove = ev => {
         if (!moved && (Math.abs(ev.clientX - startX) > 7 || Math.abs(ev.clientY - startY) > 7)) {
-          moved = true;
-          ghost = tile.cloneNode(true);
-          ghost.style.position = 'fixed';
-          ghost.style.zIndex = '9999';
-          ghost.style.pointerEvents = 'none';
-          ghost.style.opacity = '0.92';
-          ghost.style.transform = 'translate(-50%, -50%) scale(1.1)';
-          ghost.style.margin = '0';
-          document.body.appendChild(ghost);
+          moved = true; ghost = tile.cloneNode(true); ghost.style.position = 'fixed'; ghost.style.zIndex = '9999';
+          ghost.style.pointerEvents = 'none'; ghost.style.opacity = '0.92'; ghost.style.transform = 'translate(-50%, -50%) scale(1.1)';
+          ghost.style.margin = '0'; document.body.appendChild(ghost);
         }
         if (moved && ghost) {
-          ghost.style.left = ev.clientX + 'px';
-          ghost.style.top = ev.clientY + 'px';
+          ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px';
           zones.forEach(z => z.classList.remove('hover-over'));
-          const els = document.elementsFromPoint(ev.clientX, ev.clientY);
-          const dz = els.find(el => el.classList && el.classList.contains('drop-zone') && !el.classList.contains('filled'));
+          const dz = document.elementsFromPoint(ev.clientX, ev.clientY).find(el => el.classList && el.classList.contains('drop-zone') && !el.classList.contains('filled'));
           if (dz) dz.classList.add('hover-over');
         }
       };
 
       const onUp = ev => {
-        tile.removeEventListener('pointermove', onMove);
-        tile.removeEventListener('pointerup', onUp);
-        tile.removeEventListener('pointercancel', onUp);
+        tile.removeEventListener('pointermove', onMove); tile.removeEventListener('pointerup', onUp); tile.removeEventListener('pointercancel', onUp);
         zones.forEach(z => z.classList.remove('hover-over'));
         if (ghost) { ghost.remove(); ghost = null; }
-
         if (moved) {
-          const els = document.elementsFromPoint(ev.clientX, ev.clientY);
-          const dz = els.find(el => el.classList && el.classList.contains('drop-zone') && !el.classList.contains('filled'));
+          const dz = document.elementsFromPoint(ev.clientX, ev.clientY).find(el => el.classList && el.classList.contains('drop-zone') && !el.classList.contains('filled'));
           if (dz) tryPlace(tile, dz);
         } else {
-          // Tap select toggle
           tiles.forEach(t => t.classList.remove('selected-tap'));
           if (dndSelectedTile === tile) dndSelectedTile = null;
           else { dndSelectedTile = tile; tile.classList.add('selected-tap'); playTone(520, 0.05); }
         }
       };
-
-      tile.addEventListener('pointermove', onMove);
-      tile.addEventListener('pointerup', onUp);
-      tile.addEventListener('pointercancel', onUp);
+      tile.addEventListener('pointermove', onMove); tile.addEventListener('pointerup', onUp); tile.addEventListener('pointercancel', onUp);
     });
   });
 }
 
 function arPrintCurrentLetterPDF() {
-  arPrintMode = 'single';
-  arRenderPrintableArea();
+  arPrintMode = 'single'; arRenderPrintableArea();
   arShowSection('print', document.querySelectorAll('#module-arabic .app-nav-pill')[3]);
   setTimeout(() => window.print(), 250);
 }
 
-// ==================== GLOBAL ARABIC GAMES, ROUTINE & WORKBOOK ====================
+// Global Arabic Games, Routine & Workbook
 function arSwitchGame(id, btn) { arGame = id; document.querySelectorAll('#ar-sec-games .game-card-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); arRenderGame(); }
 function arRenderGame() {
   if (arGame === 'phonemic') arRenderPhonemicGame();
@@ -1759,6 +1724,7 @@ function mathRenderPrintable(){const area=document.getElementById('mathPrintable
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('starCount').textContent = stars;
   renderPortal();
+  initMasterAudio();
 
   // Arabic App Init
   arRenderHomeGrid();
